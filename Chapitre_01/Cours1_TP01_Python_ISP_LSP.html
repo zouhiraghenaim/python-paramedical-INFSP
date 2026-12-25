@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Cours 01 &amp; TP 01 : Premiers pas avec Python sur Google Colab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+      --code-surface: #f4f8f9;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0a5f6a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Tinted semantic surfaces */
+      --positive-tint: color-mix(in srgb, var(--tertiary) 13%, var(--background));
+      --warning-tint: color-mix(in srgb, var(--warning) 13%, var(--background));
+      --error-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+      --mono-size: 0.9375rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      max-width: 22ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .lede {
+      font-size: 1.125em;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+    .muted-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: var(--mono-size);
+    }
+    p code, li code, td code, th code {
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--space-xs);
+      font-size: 0.88em;
+    }
+
+    /* Reassurance chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.2;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-tint);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-tint);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Status cards */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    /* Key figures row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+    .kpi-note[data-status="ok"] { color: var(--secondary); }
+    .kpi-note[data-status="alert"] { color: var(--error); }
+
+    /* Header & quick anchor nav */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .toc-link:hover {
+      color: var(--primary-hover);
+      text-decoration-thickness: 2.5px;
+    }
+
+    /* Section wash band */
+    .wash-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      margin: var(--space-lg) 0;
+    }
+    .callout[data-status="warn"] {
+      background: var(--warning-tint);
+      border-left-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .callout p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form inputs & labels */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select {
+      font-family: inherit;
+      font-size: 1rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+    .field input:focus-visible,
+    .field select:focus-visible {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Code simulator block */
+    .code-panel {
+      background: var(--code-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .code-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .code-lines {
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--mono-size);
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    .code-line {
+      display: flex;
+      gap: var(--space-md);
+      padding: 0.2rem var(--space-sm);
+      border-radius: var(--space-xs);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-line.is-active {
+      background: var(--surface-container);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+    .line-no {
+      color: var(--on-surface-variant);
+      user-select: none;
+      min-width: 1.5ch;
+      text-align: right;
+    }
+    .code-comment {
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+    .console-out {
+      border-top: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--mono-size);
+    }
+    .console-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Timeline bar for 3h00 session */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: 15fr 60fr 10fr 80fr 15fr;
+      gap: var(--space-xs);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+    .timeline-seg {
+      min-height: 52px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-seg:hover {
+      background: var(--surface-container-low);
+    }
+    .timeline-seg.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-seg[data-kind="pause"].is-selected {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+      color: var(--background);
+    }
+    .timeline-seg-time {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+      font-size: 0.72rem;
+    }
+
+    /* Exercice 3 type error cards */
+    .expr-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .expr-card[data-state="ok"] { border-left-color: var(--tertiary); }
+    .expr-card[data-state="error"] { border-left-color: var(--error); }
+
+    /* Reference range SVG container */
+    .range-svg {
+      width: 100%;
+      height: 58px;
+      display: block;
+    }
+
+    /* Checklist rows */
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-done {
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 460px) {
+      .card-inner-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 459px) {
+      .card-inner-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-bar {
+        grid-template-columns: 1fr;
+      }
+      .wash-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <main class="page-grid">
+
+    <!-- HERO / INTRODUCTION -->
+    <header>
+      <div class="hero-meta">
+        <span class="chip" data-status="info">Filière Soins · ISP &amp; LSP · 1ère année</span>
+        <span class="chip">Semestre 1 · Google Colab</span>
+      </div>
+      <h1 class="title">Premiers pas avec Python pour les données cliniques</h1>
+      <p class="lede">
+        Guide interactif de la séance Cours 01 &amp; TP 01 (3h00) : apprenez à stocker des constantes vitales, éviter les pièges de conversion de types, vérifier des alertes cliniques et calculer un IMC ou un débit de perfusion en Python.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="status-card" data-status="info">
+          <p class="kpi-label">Planification</p>
+          <p class="kpi-value">3h00</p>
+          <p class="kpi-note">5 phases de la prise en main à la mise en commun</p>
+        </div>
+        <div class="status-card" data-status="info">
+          <p class="kpi-label">Types fondamentaux</p>
+          <p class="kpi-value">4 types</p>
+          <p class="kpi-note"><code>int</code>, <code>float</code>, <code>str</code> et <code>bool</code></p>
+        </div>
+        <div class="status-card" data-status="ok">
+          <p class="kpi-label">Pratique TP 01</p>
+          <p class="kpi-value">7 exercices</p>
+          <p class="kpi-note" data-status="ok">Sur notebook Google Colab</p>
+        </div>
+        <div class="status-card" data-status="info">
+          <p class="kpi-label">Cap Semestre 3</p>
+          <p class="kpi-value">UED 231</p>
+          <p class="kpi-note">Préparation à l’Intelligence artificielle appliquée</p>
+        </div>
+      </div>
+
+      <nav class="toc-strip" aria-label="Sommaire du cours et du TP">
+        <a class="toc-link" href="#sec-planification">1. Planification (3h00)</a>
+        <a class="toc-link" href="#sec-variables">2. Variables &amp; mémoire</a>
+        <a class="toc-link" href="#sec-types">3. Types &amp; piège input()</a>
+        <a class="toc-link" href="#sec-calculs">4. Calculs &amp; priorité</a>
+        <a class="toc-link" href="#sec-clinique">5. Logique &amp; constantes</a>
+        <a class="toc-link" href="#sec-tp">6. Ateliers TP 01</a>
+        <a class="toc-link" href="#sec-checklist">7. Suivi Colab</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1 : PLANIFICATION & SENS CLINIQUE -->
+    <section id="sec-planification" class="wash-band reveal">
+      <p class="kicker">Section 1 · Organisation de la séance</p>
+      <h2 class="section-title">De la découverte de Colab au suivi de dossiers patients en 3 heures</h2>
+      <p class="prose">
+        Cette séance prolonge la prise en main initiale d’Anaconda et de Google Colab. Au Semestre 3 (<strong>UED 231 : Intelligence artificielle appliquée</strong>), vous utiliserez Python pour analyser des constantes vitales, suivre des dossiers patients, détecter des erreurs de dosage ou explorer des données de laboratoire. Tout commence aujourd’hui par trois gestes simples : stocker une valeur, la calculer et l’afficher proprement.
+      </p>
+
+      <div class="timeline-bar" role="tablist" aria-label="Phases de la séance de 3 heures">
+        <button type="button" class="timeline-seg is-selected" data-phase="0" onclick="selectPhase(0)" role="tab" aria-selected="true">
+          <span class="timeline-seg-time">0h00 – 0h15</span>
+          <span>Mise en route</span>
+        </button>
+        <button type="button" class="timeline-seg" data-phase="1" onclick="selectPhase(1)" role="tab" aria-selected="false">
+          <span class="timeline-seg-time">0h15 – 1h15</span>
+          <span>Cours 01 · Notions de base</span>
+        </button>
+        <button type="button" class="timeline-seg" data-phase="2" data-kind="pause" onclick="selectPhase(2)" role="tab" aria-selected="false">
+          <span class="timeline-seg-time">1h15 – 1h25</span>
+          <span>Pause</span>
+        </button>
+        <button type="button" class="timeline-seg" data-phase="3" onclick="selectPhase(3)" role="tab" aria-selected="false">
+          <span class="timeline-seg-time">1h25 – 2h45</span>
+          <span>TP 01 sur Google Colab (7 exercices)</span>
+        </button>
+        <button type="button" class="timeline-seg" data-phase="4" onclick="selectPhase(4)" role="tab" aria-selected="false">
+          <span class="timeline-seg-time">2h45 – 3h00</span>
+          <span>Partage</span>
+        </button>
+      </div>
+
+      <div id="phase-detail" class="status-card" data-status="info" aria-live="polite">
+        <div class="hero-meta" style="margin-bottom: var(--space-xs);">
+          <span id="phase-time" class="chip" data-status="info">0h00 – 0h15</span>
+          <span id="phase-mode" class="chip">Démonstration guidée</span>
+        </div>
+        <h3 id="phase-title" class="subhead">Rappel &amp; Mise en route</h3>
+        <p id="phase-desc" class="prose">Connexion à Google Colab, création d’un notebook, exécution d’une première cellule (<code>Maj + Entrée</code> / <code>Shift + Enter</code>) et lien avec l’IA médicale.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : COLAB, COMMENTAIRES & VARIABLES -->
+    <section id="sec-variables" class="reveal">
+      <p class="kicker">Section 2 · Syntaxe et affectation (=)</p>
+      <h2 class="section-title">Une variable associe un nom lisible à une valeur en mémoire</h2>
+      <p class="prose">
+        Un notebook Google Colab alterne des blocs de texte explicatif (<em>Markdown</em>) et des blocs de code Python exécutés avec le bouton ▶ ou le raccourci <code>Maj + Entrée</code>. Tout texte précédé du symbole <code>#</code> est un commentaire ignoré par Python. Écrivez vos premières instructions collées tout à gauche sans espace inutile (l’indentation par 4 espaces ou <code>Tab</code> sert plus tard à structurer les blocs).
+      </p>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h3 class="subhead">Règles de nommage et bonnes pratiques</h3>
+          <ul style="padding-left: var(--space-lg); margin: var(--space-sm) 0 var(--space-md);">
+            <li><strong>Sensibilité à la casse :</strong> <code>age</code>, <code>Age</code> et <code>AGE</code> désignent trois variables distinctes.</li>
+            <li><strong>Mots réservés interdits :</strong> n’utilisez jamais <code>if</code>, <code>for</code>, <code>True</code> ou <code>print</code> comme nom de variable.</li>
+            <li><strong>Mise à jour :</strong> <code>stock = stock + 10</code> peut s’abréger en <code>stock += 10</code>.</li>
+            <li><strong>Échange direct :</strong> Python permet d’échanger deux valeurs en une ligne via <code>a, b = b, a</code>.</li>
+          </ul>
+          <div class="callout" style="margin: var(--space-md) 0 0;">
+            <p class="callout-title">Ce que signifie le signe <code>=</code> en Python</p>
+            <p>En mathématiques, <code>=</code> teste une égalité. En Python, <code>=</code> est une <strong>affectation</strong> : il range l’expression de droite dans la variable nommée à gauche. Pour comparer deux valeurs, on utilise <code>==</code>.</p>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-toolbar">
+            <span>Simulateur d’exécution pas à pas · Variables</span>
+            <span id="var-step-badge" class="chip" data-status="info">Étape 1 / 6</span>
+          </div>
+          <div class="code-lines" id="var-code-lines">
+            <div class="code-line is-active" data-step="0"><span class="line-no">1</span><span><span class="code-comment"># Dossier initial du patient</span></span></div>
+            <div class="code-line" data-step="1"><span class="line-no">2</span><span>patient = "Karim B."</span></div>
+            <div class="code-line" data-step="2"><span class="line-no">3</span><span>age = 34</span></div>
+            <div class="code-line" data-step="3"><span class="line-no">4</span><span>temperature = 38.4</span></div>
+            <div class="code-line" data-step="4"><span class="line-no">5</span><span>age = age + 1 <span class="code-comment"># Anniversaire de Karim</span></span></div>
+            <div class="code-line" data-step="5"><span class="line-no">6</span><span>stock_gants = 40; stock_gants += 10</span></div>
+          </div>
+          <div class="console-out">
+            <div class="btn-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="stepVariables(1)" id="btn-var-next">Ligne suivante</button>
+              <button type="button" class="btn btn-secondary" onclick="resetVariables()">Réinitialiser</button>
+            </div>
+            <div class="console-label">État de la mémoire Python</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Variable</th>
+                    <th>Valeur</th>
+                    <th><code>type()</code></th>
+                  </tr>
+                </thead>
+                <tbody id="var-memory-body">
+                  <tr><td colspan="3" class="muted-caption">Ligne 1 : commentaire ignoré par Python — aucune variable créée.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : LES 4 TYPES & PIÈGE INPUT() -->
+    <section id="sec-types" class="reveal">
+      <p class="kicker">Section 3 · Types de données &amp; conversions</p>
+      <h2 class="section-title">Quatre types fondamentaux — et pourquoi <code>input()</code> exige une conversion</h2>
+      <p class="prose">
+        Python classe chaque donnée selon sa nature. Vous pouvez vérifier le type d’une variable à tout moment avec l’instruction <code>type(variable)</code>. Attention à l’écriture des décimaux : Python impose toujours un <strong>point</strong> (<code>37.5</code>) et jamais une virgule.
+      </p>
+
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Type Python</th>
+              <th>Nom complet</th>
+              <th>Exemples médicaux / labo</th>
+              <th>Remarque essentielle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>int</code></td>
+              <td>Entier relatif</td>
+              <td><code>pouls = 72</code>, <code>tubes = 4</code></td>
+              <td>Nombre sans virgule ni point décimal</td>
+            </tr>
+            <tr>
+              <td><code>float</code></td>
+              <td>Nombre décimal (flottant)</td>
+              <td><code>temp = 37.5</code>, <code>glycemie = 1.05</code></td>
+              <td>Toujours un point <code>.</code> (jamais de virgule)</td>
+            </tr>
+            <tr>
+              <td><code>str</code></td>
+              <td>Chaîne de caractères</td>
+              <td><code>groupe = "O+"</code>, <code>service = 'Pédiatrie'</code></td>
+              <td>Texte encadré de guillemets simples ou doubles</td>
+            </tr>
+            <tr>
+              <td><code>bool</code></td>
+              <td>Booléen (Vrai / Faux)</td>
+              <td><code>fievre = True</code>, <code>a_jeun = False</code></td>
+              <td>Majuscule obligatoire sur <code>True</code> et <code>False</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" data-status="warn">
+        <p class="callout-title">Piège n° 1 des débutants : <code>input()</code> renvoie toujours du texte (<code>str</code>)</p>
+        <p>Si l’utilisateur saisit <code>70</code> dans <code>input("Masse : ")</code>, Python reçoit la chaîne <code>"70"</code>. Pour effectuer un calcul, convertissez immédiatement la saisie avec <code>int(...)</code> pour un entier ou <code>float(...)</code> pour un nombre décimal.</p>
+      </div>
+
+      <!-- EXERCICE 3 INTERACTIF -->
+      <div class="wash-band" style="margin-top: var(--space-lg);">
+        <div class="hero-meta" style="margin-bottom: var(--space-xs);">
+          <span class="chip" data-status="info">TP 01 · Exercice 3</span>
+          <span id="ex3-score-chip" class="chip">0 / 4 testées</span>
+        </div>
+        <h3 class="subhead">Détecter l’erreur de type (<code>TypeError</code>)</h3>
+        <p class="prose">
+          Parmi ces quatre expressions de l’Exercice 3, une seule provoque une erreur <code>TypeError</code>. Testez chaque cellule pour observer ce que Python accepte et pourquoi l’une d’elles échoue.
+        </p>
+
+        <div class="card-grid" id="ex3-grid">
+          <div class="expr-card" data-expr="0">
+            <code>print(str(4) * int("3"))</code>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="runEx3(0)">Exécuter</button>
+              <span class="chip" data-status="info" id="ex3-badge-0">En attente</span>
+            </div>
+            <p class="muted-caption" id="ex3-out-0">Cliquez pour afficher le résultat et le type produit.</p>
+          </div>
+
+          <div class="expr-card" data-expr="1">
+            <code>print(int("3") + float("3.2"))</code>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="runEx3(1)">Exécuter</button>
+              <span class="chip" data-status="info" id="ex3-badge-1">En attente</span>
+            </div>
+            <p class="muted-caption" id="ex3-out-1">Cliquez pour afficher le résultat et le type produit.</p>
+          </div>
+
+          <div class="expr-card" data-expr="2">
+            <code>print(str(3) * float("3.2"))</code>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="runEx3(2)">Exécuter</button>
+              <span class="chip" data-status="info" id="ex3-badge-2">En attente</span>
+            </div>
+            <p class="muted-caption" id="ex3-out-2">Cliquez pour afficher le résultat et le type produit.</p>
+          </div>
+
+          <div class="expr-card" data-expr="3">
+            <code>print(str(3 / 4) * 2)</code>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="runEx3(3)">Exécuter</button>
+              <span class="chip" data-status="info" id="ex3-badge-3">En attente</span>
+            </div>
+            <p class="muted-caption" id="ex3-out-3">Cliquez pour afficher le résultat et le type produit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : OPÉRATIONS ARITHMÉTIQUES & PRIORITÉ -->
+    <section id="sec-calculs" class="reveal">
+      <p class="kicker">Section 4 · Calculatrice scientifique &amp; priorité</p>
+      <h2 class="section-title">Ne confondez plus division réelle (<code>/</code>), quotient entier (<code>//</code>) et modulo (<code>%</code>)</h2>
+      <p class="prose">
+        En Python, l’ordre d’évaluation suit une hiérarchie stricte : d’abord les parenthèses <code>()</code>, puis la puissance <code>**</code>, ensuite les opérations multiplicatives <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, et enfin <code>+</code> et <code>-</code>. La division simple <code>/</code> renvoie toujours un nombre décimal (<code>float</code>), même lorsque le résultat tombe juste.
+      </p>
+
+      <div class="split-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Opérateur</th>
+                <th>Opération</th>
+                <th>Exemple</th>
+                <th>Résultat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>+</code>, <code>-</code></td><td>Addition, soustraction</td><td><code>37.5 + 1.2</code></td><td class="num"><code>38.7</code></td></tr>
+              <tr><td><code>*</code>, <code>/</code></td><td>Multiplication, division réelle</td><td><code>13 / 2</code></td><td class="num"><code>6.5</code> (toujours <code>float</code>)</td></tr>
+              <tr><td><code>//</code></td><td>Quotient de la division entière</td><td><code>13 // 2</code></td><td class="num"><code>6</code></td></tr>
+              <tr><td><code>%</code></td><td>Reste (modulo)</td><td><code>13 % 2</code></td><td class="num"><code>1</code></td></tr>
+              <tr><td><code>**</code></td><td>Puissance</td><td><code>1.75 ** 2</code></td><td class="num"><code>3.0625</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="hero-meta" style="margin-bottom: var(--space-xs);">
+            <span class="chip" data-status="info">TP 01 · Exercice 1</span>
+          </div>
+          <h3 class="subhead">Banc d’essai interactif : divisions et expressions</h3>
+          <div class="field-grid" style="margin-top: var(--space-sm);">
+            <div class="field">
+              <label for="calc-a">Dividende entier (a)</label>
+              <input type="number" id="calc-a" value="13" step="1" oninput="updateDivisions()">
+            </div>
+            <div class="field">
+              <label for="calc-b">Diviseur non nul (b)</label>
+              <input type="number" id="calc-b" value="2" step="1" oninput="updateDivisions()">
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-md);">
+            <div class="status-card" data-status="info">
+              <p class="kpi-label"><code id="lbl-div-real">13 / 2</code></p>
+              <p class="kpi-value" id="res-div-real">6.5</p>
+              <p class="kpi-note">Division réelle (<code>float</code>)</p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <p class="kpi-label"><code id="lbl-div-floor">13 // 2</code></p>
+              <p class="kpi-value" id="res-div-floor">6</p>
+              <p class="kpi-note">Quotient entier (<code>int</code>)</p>
+            </div>
+            <div class="status-card" data-status="warn">
+              <p class="kpi-label"><code id="lbl-div-mod">13 % 2</code></p>
+              <p class="kpi-value" id="res-div-mod">1</p>
+              <p class="kpi-note">Reste / modulo (<code>int</code>)</p>
+            </div>
+          </div>
+          <p id="calc-err" class="muted-caption" style="color: var(--error);" aria-live="polite"></p>
+
+          <div style="margin-top: var(--space-lg); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+            <p class="kpi-label">Expressions de l’Exercice 1 évaluées</p>
+            <div style="display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+              <div><code>2 ** 10</code> → <strong class="num">1024</strong></div>
+              <div><code>((19.9 * 1.2) - 5) / 4</code> → <code>(23.88 - 5) / 4</code> → <code>18.88 / 4</code> → <strong class="num">4.72</strong></div>
+              <div><code>round(0.6 * 9 + 0.6)</code> → <code>round(5.4 + 0.6)</code> → <code>round(6.0)</code> → <strong class="num">6</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : COMPARAISONS, LOGIQUE CLINIQUE & F-STRINGS -->
+    <section id="sec-clinique" class="wash-band reveal">
+      <p class="kicker">Section 5 · Opérateurs logiques &amp; f-strings · Exercice 4</p>
+      <h2 class="section-title">Combiner des constantes vitales pour déclencher une alerte booléenne</h2>
+      <p class="prose">
+        Les comparaisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>) renvoient toujours un booléen (<code>True</code> ou <code>False</code>). En les reliant avec <code>and</code> (les deux vraies), <code>or</code> (au moins une vraie) et <code>not</code> (inversion), Python modélise des règles de surveillance clinique. Les <strong>f-strings</strong> (un <code>f</code> avant les guillemets et des accolades <code>{...}</code>) formatent ensuite le résultat proprement.
+      </p>
+
+      <div class="split-grid">
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <h3 class="subhead" style="margin: 0;">Constantes du patient</h3>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" onclick="loadVitalsPreset('ex4')">Cas Exercice 4</button>
+              <button type="button" class="btn btn-ghost" onclick="loadVitalsPreset('cours')">Cas Cours</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <label for="slider-temp">Température corporelle (<code>temp</code> en °C)</label>
+            <div class="card-inner-2">
+              <input type="range" id="slider-temp" min="35.0" max="41.5" step="0.1" value="38.5" oninput="syncTempFromSlider(this.value)">
+              <input type="number" id="input-temp" min="35.0" max="41.5" step="0.1" value="38.5" aria-label="Température en °C" oninput="syncTempFromNumber(this.value)" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--outline); border-radius: var(--rounded); font-family: inherit; font-size: 1rem;">
+            </div>
+            <svg class="range-svg" viewBox="0 0 360 54" aria-hidden="true">
+              <rect x="10" y="14" width="340" height="14" rx="7" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+              <!-- Plage normale < 38.0 °C (35.0 à 38.0 sur 35.0..41.5 => 46.15%) -->
+              <rect x="10" y="14" width="157" height="14" rx="7" fill="var(--tertiary)" fill-opacity="0.18"></rect>
+              <line x1="167" y1="8" x2="167" y2="34" stroke="var(--outline)" stroke-dasharray="3 3"></line>
+              <text x="167" y="47" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Seuil fièvre : 38.0 °C</text>
+              <circle id="marker-temp" cx="193" cy="21" r="7" fill="var(--error)"></circle>
+            </svg>
+          </div>
+
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <label for="slider-tas">Tension artérielle systolique (<code>tas</code> en mmHg)</label>
+            <div class="card-inner-2">
+              <input type="range" id="slider-tas" min="90" max="190" step="1" value="145" oninput="syncTasFromSlider(this.value)">
+              <input type="number" id="input-tas" min="90" max="190" step="1" value="145" aria-label="Tension artérielle systolique en mmHg" oninput="syncTasFromNumber(this.value)" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--outline); border-radius: var(--rounded); font-family: inherit; font-size: 1rem;">
+            </div>
+            <svg class="range-svg" viewBox="0 0 360 54" aria-hidden="true">
+              <rect x="10" y="14" width="340" height="14" rx="7" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+              <!-- Plage normale < 140 mmHg (90 à 140 sur 90..190 => 50%) -->
+              <rect x="10" y="14" width="170" height="14" rx="7" fill="var(--tertiary)" fill-opacity="0.18"></rect>
+              <line x1="180" y1="8" x2="180" y2="34" stroke="var(--outline)" stroke-dasharray="3 3"></line>
+              <text x="180" y="47" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Seuil HTA : 140 mmHg</text>
+              <circle id="marker-tas" cx="197" cy="21" r="7" fill="var(--error)"></circle>
+            </svg>
+          </div>
+
+          <div class="field">
+            <label for="slider-spo2">Saturation en oxygène (<code>spo2</code> en %)</label>
+            <div class="card-inner-2">
+              <input type="range" id="slider-spo2" min="82" max="100" step="1" value="96" oninput="syncSpo2FromSlider(this.value)">
+              <input type="number" id="input-spo2" min="82" max="100" step="1" value="96" aria-label="SpO2 en pourcentage" oninput="syncSpo2FromNumber(this.value)" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--outline); border-radius: var(--rounded); font-family: inherit; font-size: 1rem;">
+            </div>
+            <svg class="range-svg" viewBox="0 0 360 54" aria-hidden="true">
+              <rect x="10" y="14" width="340" height="14" rx="7" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+              <!-- Plage normale >= 94 % (94 à 100 sur 82..100 => 33.3% à droite) -->
+              <rect x="237" y="14" width="113" height="14" rx="7" fill="var(--tertiary)" fill-opacity="0.18"></rect>
+              <line x1="237" y1="8" x2="237" y2="34" stroke="var(--outline)" stroke-dasharray="3 3"></line>
+              <text x="237" y="47" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Seuil hypoxémie : 94 %</text>
+              <circle id="marker-spo2" cx="274" cy="21" r="7" fill="var(--tertiary)"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="status-card" id="bool-card-1" data-status="alert">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="kpi-label">1. Le patient a-t-il de la fièvre ?</span>
+              <span class="chip" id="bool-chip-1" data-status="alert">True</span>
+            </div>
+            <p class="mono" style="margin: var(--space-xs) 0 0;">fievre = (temp &gt;= 38.0)</p>
+          </div>
+
+          <div class="status-card" id="bool-card-2" data-status="alert">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="kpi-label">2. Hypertension systolique ET fièvre ?</span>
+              <span class="chip" id="bool-chip-2" data-status="alert">True</span>
+            </div>
+            <p class="mono" style="margin: var(--space-xs) 0 0;">hta_febrile = (tas &gt;= 140) and (temp &gt;= 38.0)</p>
+          </div>
+
+          <div class="status-card" id="bool-card-3" data-status="alert">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="kpi-label">3. Hypoxémie OU fébrile ?</span>
+              <span class="chip" id="bool-chip-3" data-status="alert">True</span>
+            </div>
+            <p class="mono" style="margin: var(--space-xs) 0 0;">alerte_or = (spo2 &lt; 94) or (temp &gt;= 38.0)</p>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-toolbar">
+              <span>Sortie f-string en direct</span>
+              <span><code>print(f"...")</code></span>
+            </div>
+            <div class="code-lines" id="vitals-fstring-code">
+              temp = 38.5; tas = 145; spo2 = 96<br>
+              print(f"Temp = {temp:.1f} °C | TAS = {tas} mmHg | SpO2 = {spo2} %")
+            </div>
+            <div class="console-out" id="vitals-fstring-out" aria-live="polite">
+              Temp = 38.5 °C | TAS = 145 mmHg | SpO2 = 96 %
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : ATELIERS PRATIQUES TP 01 (IMC, PERFUSION, UED 131) -->
+    <section id="sec-tp" class="reveal">
+      <p class="kicker">Section 6 · Applications soins et cursus · TP 01</p>
+      <h2 class="section-title">Trois programmes complets avec saisie convertie et affichage formaté</h2>
+      <p class="prose">
+        Ces trois modules reprennent les cas pratiques du TP 01 : convertir les saisies utilisateur avec <code>float(input(...))</code>, appliquer la formule exacte et formater le résultat avec une <code>f-string</code>.
+      </p>
+
+      <div class="card-grid" style="grid-template-columns: 1fr;">
+        <!-- EXERCICE 5 : IMC -->
+        <article class="panel card-wrapper">
+          <div class="hero-meta" style="margin-bottom: var(--space-xs);">
+            <span class="chip" data-status="info">TP 01 · Exercice 5</span>
+            <span id="imc-status-chip" class="chip">Corpulence normale</span>
+          </div>
+          <h3 class="subhead">Calcul de l’IMC (Indice de Masse Corporelle)</h3>
+          <p class="muted-caption">Formule : <code>imc = masse / (taille ** 2)</code> avec affichage arrondi à 2 décimales (<code>{imc:.2f}</code>).</p>
+
+          <div class="split-grid" style="margin-top: var(--space-md);">
+            <div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="imc-nom">Prénom du patient (<code>str</code>)</label>
+                  <input type="text" id="imc-nom" value="Amina" oninput="updateIMC()">
+                </div>
+                <div class="field">
+                  <label for="imc-masse">Masse en kg (<code>float</code>)</label>
+                  <input type="number" id="imc-masse" value="65" min="20" max="250" step="0.5" oninput="updateIMC()">
+                </div>
+                <div class="field">
+                  <label for="imc-taille">Taille en m (<code>float</code>)</label>
+                  <input type="number" id="imc-taille" value="1.70" min="0.80" max="2.30" step="0.01" oninput="updateIMC()">
+                </div>
+              </div>
+
+              <div class="status-card" id="imc-card" data-status="ok" style="margin-top: var(--space-md);">
+                <p class="kpi-label">IMC calculé (<code>:.2f</code>)</p>
+                <p class="kpi-value" id="imc-value">22.49 kg/m²</p>
+                <p class="kpi-note" id="imc-note" data-status="ok">Dans la plage de référence usuelle (18.5 – 24.9 kg/m²)</p>
+                <svg class="range-svg" viewBox="0 0 360 54" aria-hidden="true" style="margin-top: var(--space-sm);">
+                  <rect x="10" y="14" width="340" height="14" rx="7" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                  <!-- Plage normale 18.5 à 24.9 sur échelle 12..40 -->
+                  <rect x="89" y="14" width="78" height="14" fill="var(--tertiary)" fill-opacity="0.22"></rect>
+                  <line x1="89" y1="10" x2="89" y2="33" stroke="var(--outline)" stroke-dasharray="3 3"></line>
+                  <line x1="167" y1="10" x2="167" y2="33" stroke="var(--outline)" stroke-dasharray="3 3"></line>
+                  <text x="128" y="47" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">18.5 — 24.9 kg/m²</text>
+                  <circle id="imc-marker" cx="137" cy="21" r="7" fill="var(--tertiary)"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span>Programme Python généré · Exercice 5</span>
+                <span><code>float(input(...))</code></span>
+              </div>
+              <div class="code-lines" id="imc-code">
+                nom = input("Prénom : ")<br>
+                masse = float(input("Masse (kg) : "))<br>
+                taille = float(input("Taille (m) : "))<br>
+                imc = masse / (taille ** 2)<br>
+                print(f"Patient(e) : {nom} | IMC = {imc:.2f} kg/m²")
+              </div>
+              <div class="console-out" id="imc-console" aria-live="polite">
+                Patient(e) : Amina | IMC = 22.49 kg/m²
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXERCICE 6 & PARTIE B EN DEUX COLONNES ADAPTATIVES -->
+        <div class="split-grid" style="margin-top: 0;">
+          <!-- EXERCICE 6 : PERFUSION -->
+          <article class="panel">
+            <div class="hero-meta" style="margin-bottom: var(--space-xs);">
+              <span class="chip" data-status="info">TP 01 · Exercice 6</span>
+              <span class="chip">Simulation soins</span>
+            </div>
+            <h3 class="subhead">Application Soins : Débit d’une perfusion</h3>
+            <p class="muted-caption">Calcule le débit horaire (mL/h) et le débit en gouttes/min (<code>round()</code>) à partir d’un volume, d’une durée et d’un calibre de perfuseur.</p>
+
+            <div class="field-grid" style="margin-top: var(--space-md);">
+              <div class="field">
+                <label for="perf-vol">Volume (mL)</label>
+                <input type="number" id="perf-vol" value="500" min="50" max="3000" step="50" oninput="updatePerfusion()">
+              </div>
+              <div class="field">
+                <label for="perf-heures">Durée (heures)</label>
+                <input type="number" id="perf-heures" value="4" min="0.5" max="24" step="0.5" oninput="updatePerfusion()">
+              </div>
+              <div class="field">
+                <label for="perf-gtt">Calibre (gouttes/mL)</label>
+                <select id="perf-gtt" onchange="updatePerfusion()">
+                  <option value="20" selected>20 gtt/mL (standard)</option>
+                  <option value="15">15 gtt/mL (macro / sang)</option>
+                  <option value="60">60 gtt/mL (pédiatrie)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-top: var(--space-md);">
+              <div class="status-card" data-status="info">
+                <p class="kpi-label">Débit pompe</p>
+                <p class="kpi-value" id="perf-mlh">125.0 mL/h</p>
+                <p class="kpi-note"><code>volume / duree</code></p>
+              </div>
+              <div class="status-card" data-status="ok">
+                <p class="kpi-label">Débit manuel</p>
+                <p class="kpi-value" id="perf-gttmin">42 gtt/min</p>
+                <p class="kpi-note"><code>round((volume * gtt) / (duree * 60))</code></p>
+              </div>
+            </div>
+
+            <div class="console-out" style="margin-top: var(--space-md); border: 1px solid var(--outline-variant); border-radius: var(--rounded);" id="perf-console" aria-live="polite">
+              Perfusion 500 mL sur 4.0 h : 125.0 mL/h (environ 42 gtt/min)
+            </div>
+          </article>
+
+          <!-- PARTIE B : UED 131 -->
+          <article class="panel">
+            <div class="hero-meta" style="margin-bottom: var(--space-xs);">
+              <span class="chip" data-status="info">TP 01 · Partie B</span>
+              <span id="ued-chip" class="chip">Validé (≥ 10/20)</span>
+            </div>
+            <h3 class="subhead">Moyenne finale du module UED 131</h3>
+            <p class="muted-caption">Selon le programme officiel INFSP : <code>moyenne = 0.40 * cc + 0.60 * exam</code>.</p>
+
+            <div class="field-grid" style="margin-top: var(--space-md);">
+              <div class="field">
+                <label for="ued-cc">Contrôle Continu (40 %)</label>
+                <input type="number" id="ued-cc" value="14.5" min="0" max="20" step="0.25" oninput="updateUED()">
+              </div>
+              <div class="field">
+                <label for="ued-exam">Examen final (60 %)</label>
+                <input type="number" id="ued-exam" value="13.0" min="0" max="20" step="0.25" oninput="updateUED()">
+              </div>
+            </div>
+
+            <div class="status-card" id="ued-card" data-status="ok" style="margin-top: var(--space-md);">
+              <p class="kpi-label">Moyenne UED 131</p>
+              <p class="kpi-value" id="ued-moy">13.60 / 20</p>
+              <p class="kpi-note" id="ued-breakdown">Contribution : 5.80 pts (CC) + 7.80 pts (Examen)</p>
+              <div class="progress-track" aria-hidden="true" style="display: flex;">
+                <div id="ued-bar-cc" style="height: 100%; background: var(--data-1); width: 29%;"></div>
+                <div id="ued-bar-ex" style="height: 100%; background: var(--data-2); width: 39%;"></div>
+              </div>
+            </div>
+
+            <div class="console-out" style="margin-top: var(--space-md); border: 1px solid var(--outline-variant); border-radius: var(--rounded);" id="ued-console" aria-live="polite">
+              Moyenne UED 131 = 13.60 / 20
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : SUIVI TP 01 SUR GOOGLE COLAB (PERSISTÉ) -->
+    <section id="sec-checklist" class="wash-band reveal">
+      <div class="btn-row" style="justify-content: space-between;">
+        <div>
+          <p class="kicker">Section 7 · Carnet de progression TP 01</p>
+          <h2 class="section-title">Validez vos étapes avant de partager votre notebook Colab</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-progress" onclick="resetProgress(this)">Réinitialiser le suivi</button>
+      </div>
+      <p class="prose">
+        Ouvrez <code>TP01_Python_INFSP-ISP-LSP.ipynb</code> dans Google Colab, exécutez chaque cellule avec <code>Maj + Entrée</code>, puis cliquez sur <strong>Partager</strong> en haut à droite pour transmettre le lien à l’enseignante. Votre avancement ci-dessous est enregistré automatiquement.
+      </p>
+
+      <div class="panel" style="margin-top: var(--space-md);">
+        <div class="btn-row" style="justify-content: space-between;">
+          <span class="kpi-label" style="margin: 0;">Progression de la séance</span>
+          <span class="chip" id="progress-chip" data-status="info">0 / 7 étapes validées</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="check-list" id="tp-checklist">
+          <label class="check-item" data-check="0">
+            <input type="checkbox" onchange="toggleCheck(0, this.checked)">
+            <span><strong>Mise en route Colab :</strong> ouvrir le notebook et exécuter une première cellule avec <code>Maj + Entrée</code>.</span>
+          </label>
+          <label class="check-item" data-check="1">
+            <input type="checkbox" onchange="toggleCheck(1, this.checked)">
+            <span><strong>Exercice 1 :</strong> comparer <code>13 / 2</code>, <code>13 // 2</code>, <code>13 % 2</code> et vérifier les priorités opératoires.</span>
+          </label>
+          <label class="check-item" data-check="2">
+            <input type="checkbox" onchange="toggleCheck(2, this.checked)">
+            <span><strong>Exercice 2 &amp; Variables :</strong> affecter, mettre à jour (<code>+=</code>) et permuter des variables médicales.</span>
+          </label>
+          <label class="check-item" data-check="3">
+            <input type="checkbox" onchange="toggleCheck(3, this.checked)">
+            <span><strong>Exercice 3 :</strong> identifier l’erreur <code>TypeError</code> sur <code>str(3) * float("3.2")</code> et l’expliquer en commentaire.</span>
+          </label>
+          <label class="check-item" data-check="4">
+            <input type="checkbox" onchange="toggleCheck(4, this.checked)">
+            <span><strong>Exercice 4 :</strong> évaluer les 3 expressions booléennes cliniques (<code>temp</code>, <code>tas</code>, <code>spo2</code>).</span>
+          </label>
+          <label class="check-item" data-check="5">
+            <input type="checkbox" onchange="toggleCheck(5, this.checked)">
+            <span><strong>Exercices 5 &amp; 6 :</strong> programmer le calculateur d’IMC et le débit de perfusion avec <code>float(input(...))</code> et <code>f-string</code>.</span>
+          </label>
+          <label class="check-item" data-check="6">
+            <input type="checkbox" onchange="toggleCheck(6, this.checked)">
+            <span><strong>Exercice 7 (Partie B) &amp; Partage :</strong> calculer la moyenne UED 131 (40 % CC + 60 % Examen) et envoyer le lien <em>Partager</em> à l’enseignante.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <footer class="sources-footer">
+      <p style="margin: 0;">
+        <strong>Source pédagogique :</strong> Support « Cours 01 &amp; TP 01 : Premiers pas avec Python sur Google Colab » (<code>Cours1_TP01_Python_ISP_LSP</code>), matière <em>Programmation informatique appliquée aux sciences et technologies</em>, enseigné par Zouhira Ghenaim — Filière Soins (ISP &amp; LSP), 1ère année, Semestre 1, Annexe de formation paramédicale d’El-Oued (INFSP), dépôt <code>python-paramedical-INFSP</code> (Chapitre_01).
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+  const PHASES = [
+    {
+      time: `0h00 – 0h15`,
+      mode: `Démonstration guidée`,
+      kind: `info`,
+      title: `Rappel & Mise en route`,
+      desc: `Connexion à Google Colab, création d’un notebook, exécution d’une première cellule (Maj + Entrée / Shift + Enter) et lien avec l’IA médicale (Semestre 3).`
+    },
+    {
+      time: `0h15 – 1h15`,
+      mode: `Cours interactif`,
+      kind: `info`,
+      title: `Cours 01 : Notions de base`,
+      desc: `Commentaires (#), variables et affectation (=), types (int, float, str, bool), opérations arithmétiques, comparaisons et logique, print() / f-string, input() et conversions.`
+    },
+    {
+      time: `1h15 – 1h25`,
+      mode: `Pause (10 minutes)`,
+      kind: `warn`,
+      title: `Pause courte avant la mise en pratique`,
+      desc: `Courte pause de 10 minutes avant de passer à la réalisation des exercices sur Google Colab.`
+    },
+    {
+      time: `1h25 – 2h45`,
+      mode: `Travail individuel ou en binôme`,
+      kind: `ok`,
+      title: `TP 01 sur Google Colab`,
+      desc: `Réalisation des 7 exercices progressifs (calculs, séquentialité, conversions, constantes cliniques, IMC, débit de perfusion, fiche patient et moyenne UED 131).`
+    },
+    {
+      time: `2h45 – 3h00`,
+      mode: `Mise en commun`,
+      kind: `info`,
+      title: `Correction & Partage`,
+      desc: `Correction collective des exercices clés et envoi du lien de partage Google Colab à l’enseignante.`
+    }
+  ];
+
+  const VAR_STEPS = [
+    {
+      note: `Ligne 1 : commentaire ignoré par Python — aucune variable créée.`,
+      vars: []
+    },
+    {
+      note: `Création de la chaîne patient.`,
+      vars: [{ name: `patient`, val: `"Karim B."`, type: `str` }]
+    },
+    {
+      note: `Création de l’entier age.`,
+      vars: [
+        { name: `patient`, val: `"Karim B."`, type: `str` },
+        { name: `age`, val: `34`, type: `int` }
+      ]
+    },
+    {
+      note: `Création du flottant temperature (avec un point).`,
+      vars: [
+        { name: `patient`, val: `"Karim B."`, type: `str` },
+        { name: `age`, val: `34`, type: `int` },
+        { name: `temperature`, val: `38.4`, type: `float` }
+      ]
+    },
+    {
+      note: `Réaffectation : age prend son ancienne valeur + 1 (35).`,
+      vars: [
+        { name: `patient`, val: `"Karim B."`, type: `str` },
+        { name: `age`, val: `35`, type: `int` },
+        { name: `temperature`, val: `38.4`, type: `float` }
+      ]
+    },
+    {
+      note: `Incrémentation abrégée (+=) : stock_gants passe de 40 à 50.`,
+      vars: [
+        { name: `patient`, val: `"Karim B."`, type: `str` },
+        { name: `age`, val: `35`, type: `int` },
+        { name: `temperature`, val: `38.4`, type: `float` },
+        { name: `stock_gants`, val: `50`, type: `int` }
+      ]
+    }
+  ];
+
+  const EX3_DATA = [
+    {
+      status: `ok`,
+      badge: `Valide → "444"`,
+      text: `Résultat : "444" (type str). str(4) donne "4", int("3") donne 3 : multiplier une chaîne par un entier la répète 3 fois.`
+    },
+    {
+      status: `ok`,
+      badge: `Valide → 6.2`,
+      text: `Résultat : 6.2 (type float). int("3") donne 3 et float("3.2") donne 3.2 : l’addition d’un entier et d’un flottant renvoie un flottant.`
+    },
+    {
+      status: `error`,
+      badge: `TypeError`,
+      text: `TypeError : impossible de multiplier une chaîne ("3") par un nombre décimal (3.2). La répétition de chaîne n’accepte qu’un entier (int).`
+    },
+    {
+      status: `ok`,
+      badge: `Valide → "0.750.75"`,
+      text: `Résultat : "0.750.75" (type str). 3 / 4 vaut 0.75, converti en chaîne "0.75", puis répété 2 fois.`
+    }
+  ];
+
+  let appState = {
+    selectedPhase: 0,
+    varStep: 0,
+    ex3Tested: [false, false, false, false],
+    temp: 38.5,
+    tas: 145,
+    spo2: 96,
+    imcNom: `Amina`,
+    imcMasse: 65,
+    imcTaille: 1.70,
+    perfVol: 500,
+    perfHeures: 4,
+    perfGtt: 20,
+    uedCc: 14.5,
+    uedExam: 13.0,
+    checklist: [false, false, false, false, false, false, false]
+  };
+
+  async function saveState() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (e) {
+        // Ignore transient host errors
+      }
+    }
+  }
+
+  function selectPhase(index) {
+    const p = PHASES[index];
+    if (!p) return;
+    appState.selectedPhase = index;
+
+    const segs = document.querySelectorAll(`.timeline-seg`);
+    segs.forEach(function (btn, i) {
+      const active = i === index;
+      btn.classList.toggle(`is-selected`, active);
+      btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+    });
+
+    const card = document.getElementById(`phase-detail`);
+    const timeEl = document.getElementById(`phase-time`);
+    const modeEl = document.getElementById(`phase-mode`);
+    const titleEl = document.getElementById(`phase-title`);
+    const descEl = document.getElementById(`phase-desc`);
+
+    if (card) card.setAttribute(`data-status`, p.kind);
+    if (timeEl) timeEl.textContent = p.time;
+    if (modeEl) modeEl.textContent = p.mode;
+    if (titleEl) titleEl.textContent = p.title;
+    if (descEl) descEl.textContent = p.desc;
+
+    saveState();
+  }
+
+  function renderVariablesStep() {
+    const step = appState.varStep;
+    const data = VAR_STEPS[step];
+    if (!data) return;
+
+    const lines = document.querySelectorAll(`#var-code-lines .code-line`);
+    lines.forEach(function (line, idx) {
+      line.classList.toggle(`is-active`, idx === step);
+    });
+
+    const badge = document.getElementById(`var-step-badge`);
+    if (badge) badge.textContent = `Étape ${step + 1} / ${VAR_STEPS.length}`;
+
+    const btnNext = document.getElementById(`btn-var-next`);
+    if (btnNext) btnNext.disabled = step >= VAR_STEPS.length - 1;
+
+    const tbody = document.getElementById(`var-memory-body`);
+    if (tbody) {
+      if (data.vars.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="muted-caption">${data.note}</td></tr>`;
+      } else {
+        let html = ``;
+        data.vars.forEach(function (v) {
+          html += `<tr><td><code>${v.name}</code></td><td class="num"><code>${v.val}</code></td><td><span class="chip" data-status="info">${v.type}</span></td></tr>`;
+        });
+        html += `<tr><td colspan="3" class="muted-caption">${data.note}</td></tr>`;
+        tbody.innerHTML = html;
+      }
+    }
+  }
+
+  function stepVariables(delta) {
+    const next = Math.min(VAR_STEPS.length - 1, Math.max(0, appState.varStep + delta));
+    appState.varStep = next;
+    renderVariablesStep();
+    saveState();
+  }
+
+  function resetVariables() {
+    appState.varStep = 0;
+    renderVariablesStep();
+    saveState();
+  }
+
+  function renderEx3() {
+    let count = 0;
+    appState.ex3Tested.forEach(function (tested, idx) {
+      const card = document.querySelector(`.expr-card[data-expr="${idx}"]`);
+      const badge = document.getElementById(`ex3-badge-${idx}`);
+      const out = document.getElementById(`ex3-out-${idx}`);
+      const info = EX3_DATA[idx];
+      if (!info) return;
+
+      if (tested) {
+        count += 1;
+        if (card) card.setAttribute(`data-state`, info.status);
+        if (badge) {
+          badge.textContent = info.badge;
+          badge.setAttribute(`data-status`, info.status === `error` ? `alert` : `ok`);
+        }
+        if (out) out.textContent = info.text;
+      } else {
+        if (card) card.removeAttribute(`data-state`);
+        if (badge) {
+          badge.textContent = `En attente`;
+          badge.setAttribute(`data-status`, `info`);
+        }
+        if (out) out.textContent = `Cliquez pour afficher le résultat et le type produit.`;
+      }
+    });
+    const chip = document.getElementById(`ex3-score-chip`);
+    if (chip) chip.textContent = `${count} / 4 testées`;
+  }
+
+  function runEx3(idx) {
+    appState.ex3Tested[idx] = true;
+    renderEx3();
+    saveState();
+  }
+
+  function updateDivisions() {
+    const aEl = document.getElementById(`calc-a`);
+    const bEl = document.getElementById(`calc-b`);
+    const errEl = document.getElementById(`calc-err`);
+    if (!aEl || !bEl) return;
+
+    const a = parseInt(aEl.value, 10);
+    const b = parseInt(bEl.value, 10);
+
+    if (isNaN(a) || isNaN(b) || b === 0) {
+      if (errEl) errEl.textContent = `Saisissez deux entiers avec un diviseur différent de 0 (ZeroDivisionError en Python).`;
+      return;
+    }
+    if (errEl) errEl.textContent = ``;
+
+    const real = a / b;
+    const floorDiv = Math.trunc(a / b);
+    const mod = a - floorDiv * b;
+
+    const lblReal = document.getElementById(`lbl-div-real`);
+    const lblFloor = document.getElementById(`lbl-div-floor`);
+    const lblMod = document.getElementById(`lbl-div-mod`);
+    const resReal = document.getElementById(`res-div-real`);
+    const resFloor = document.getElementById(`res-div-floor`);
+    const resMod = document.getElementById(`res-div-mod`);
+
+    if (lblReal) lblReal.textContent = `${a} / ${b}`;
+    if (lblFloor) lblFloor.textContent = `${a} // ${b}`;
+    if (lblMod) lblMod.textContent = `${a} % ${b}`;
+    if (resReal) resReal.textContent = Number.isInteger(real) ? `${real}.0` : real.toFixed(4).replace(/0+$/, ``).replace(/\.$/, ``);
+    if (resFloor) resFloor.textContent = `${floorDiv}`;
+    if (resMod) resMod.textContent = `${mod}`;
+  }
+
+  function updateVitalsUI() {
+    const temp = parseFloat(appState.temp);
+    const tas = parseInt(appState.tas, 10);
+    const spo2 = parseInt(appState.spo2, 10);
+
+    const hasFever = temp >= 38.0;
+    const hasHtaAndFever = (tas >= 140) && (temp >= 38.0);
+    const hasHypoxOrFever = (spo2 < 94) || (temp >= 38.0);
+
+    setBoolCard(`bool-card-1`, `bool-chip-1`, hasFever);
+    setBoolCard(`bool-card-2`, `bool-chip-2`, hasHtaAndFever);
+    setBoolCard(`bool-card-3`, `bool-chip-3`, hasHypoxOrFever);
+
+    const mTemp = document.getElementById(`marker-temp`);
+    if (mTemp) {
+      const pctT = Math.min(1, Math.max(0, (temp - 35.0) / (41.5 - 35.0)));
+      mTemp.setAttribute(`cx`, (10 + pctT * 340).toFixed(1));
+      mTemp.setAttribute(`fill`, hasFever ? `var(--error)` : `var(--tertiary)`);
+    }
+
+    const mTas = document.getElementById(`marker-tas`);
+    if (mTas) {
+      const pctTas = Math.min(1, Math.max(0, (tas - 90) / (190 - 90)));
+      mTas.setAttribute(`cx`, (10 + pctTas * 340).toFixed(1));
+      mTas.setAttribute(`fill`, tas >= 140 ? `var(--error)` : `var(--tertiary)`);
+    }
+
+    const mSpo2 = document.getElementById(`marker-spo2`);
+    if (mSpo2) {
+      const pctS = Math.min(1, Math.max(0, (spo2 - 82) / (100 - 82)));
+      mSpo2.setAttribute(`cx`, (10 + pctS * 340).toFixed(1));
+      mSpo2.setAttribute(`fill`, spo2 < 94 ? `var(--error)` : `var(--tertiary)`);
+    }
+
+    const fCode = document.getElementById(`vitals-fstring-code`);
+    const fOut = document.getElementById(`vitals-fstring-out`);
+    if (fCode) {
+      fCode.innerHTML = `temp = ${temp.toFixed(1)}; tas = ${tas}; spo2 = ${spo2}<br>print(f"Temp = {temp:.1f} °C | TAS = {tas} mmHg | SpO2 = {spo2} %")`;
+    }
+    if (fOut) {
+      fOut.textContent = `Temp = ${temp.toFixed(1)} °C | TAS = ${tas} mmHg | SpO2 = ${spo2} %`;
+    }
+  }
+
+  function setBoolCard(cardId, chipId, isTrue) {
+    const card = document.getElementById(cardId);
+    const chip = document.getElementById(chipId);
+    const status = isTrue ? `alert` : `ok`;
+    if (card) card.setAttribute(`data-status`, status);
+    if (chip) {
+      chip.setAttribute(`data-status`, status);
+      chip.textContent = isTrue ? `True` : `False`;
+    }
+  }
+
+  function syncTempFromSlider(val) {
+    const inp = document.getElementById(`input-temp`);
+    if (inp) inp.value = val;
+    appState.temp = parseFloat(val);
+    updateVitalsUI();
+    saveState();
+  }
+  function syncTempFromNumber(val) {
+    const v = parseFloat(val);
+    if (isNaN(v)) return;
+    const clamped = Math.min(41.5, Math.max(35.0, v));
+    const sld = document.getElementById(`slider-temp`);
+    if (sld) sld.value = clamped;
+    appState.temp = clamped;
+    updateVitalsUI();
+    saveState();
+  }
+
+  function syncTasFromSlider(val) {
+    const inp = document.getElementById(`input-tas`);
+    if (inp) inp.value = val;
+    appState.tas = parseInt(val, 10);
+    updateVitalsUI();
+    saveState();
+  }
+  function syncTasFromNumber(val) {
+    const v = parseInt(val, 10);
+    if (isNaN(v)) return;
+    const clamped = Math.min(190, Math.max(90, v));
+    const sld = document.getElementById(`slider-tas`);
+    if (sld) sld.value = clamped;
+    appState.tas = clamped;
+    updateVitalsUI();
+    saveState();
+  }
+
+  function syncSpo2FromSlider(val) {
+    const inp = document.getElementById(`input-spo2`);
+    if (inp) inp.value = val;
+    appState.spo2 = parseInt(val, 10);
+    updateVitalsUI();
+    saveState();
+  }
+  function syncSpo2FromNumber(val) {
+    const v = parseInt(val, 10);
+    if (isNaN(v)) return;
+    const clamped = Math.min(100, Math.max(82, v));
+    const sld = document.getElementById(`slider-spo2`);
+    if (sld) sld.value = clamped;
+    appState.spo2 = clamped;
+    updateVitalsUI();
+    saveState();
+  }
+
+  function loadVitalsPreset(preset) {
+    if (preset === `ex4`) {
+      appState.temp = 38.5;
+      appState.tas = 145;
+      appState.spo2 = 96;
+    } else {
+      appState.temp = 38.6;
+      appState.tas = 135;
+      appState.spo2 = 93;
+    }
+    const st = document.getElementById(`slider-temp`);
+    const it = document.getElementById(`input-temp`);
+    const sta = document.getElementById(`slider-tas`);
+    const ita = document.getElementById(`input-tas`);
+    const ss = document.getElementById(`slider-spo2`);
+    const is = document.getElementById(`input-spo2`);
+    if (st) st.value = appState.temp;
+    if (it) it.value = appState.temp;
+    if (sta) sta.value = appState.tas;
+    if (ita) ita.value = appState.tas;
+    if (ss) ss.value = appState.spo2;
+    if (is) is.value = appState.spo2;
+    updateVitalsUI();
+    saveState();
+  }
+
+  function updateIMC() {
+    const nomEl = document.getElementById(`imc-nom`);
+    const masseEl = document.getElementById(`imc-masse`);
+    const tailleEl = document.getElementById(`imc-taille`);
+    if (!nomEl || !masseEl || !tailleEl) return;
+
+    const nom = nomEl.value.trim() || `Patient`;
+    const masse = parseFloat(masseEl.value);
+    const taille = parseFloat(tailleEl.value);
+
+    appState.imcNom = nom;
+    if (!isNaN(masse)) appState.imcMasse = masse;
+    if (!isNaN(taille)) appState.imcTaille = taille;
+
+    const valEl = document.getElementById(`imc-value`);
+    const noteEl = document.getElementById(`imc-note`);
+    const chipEl = document.getElementById(`imc-status-chip`);
+    const cardEl = document.getElementById(`imc-card`);
+    const outEl = document.getElementById(`imc-console`);
+    const markerEl = document.getElementById(`imc-marker`);
+
+    if (isNaN(masse) || isNaN(taille) || taille <= 0 || masse <= 0) {
+      if (valEl) valEl.textContent = `—`;
+      if (noteEl) noteEl.textContent = `Saisissez une masse et une taille strictement positives.`;
+      if (outEl) outEl.textContent = `Erreur de saisie : masse et taille doivent être > 0.`;
+      return;
+    }
+
+    const imc = masse / (taille * taille);
+    let label = `Corpulence normale`;
+    let status = `ok`;
+    if (imc < 18.5) {
+      label = `Insuffisance pondérale`;
+      status = `warn`;
+    } else if (imc >= 30.0) {
+      label = `Obésité`;
+      status = `alert`;
+    } else if (imc >= 25.0) {
+      label = `Surpoids`;
+      status = `warn`;
+    }
+
+    if (valEl) valEl.textContent = `${imc.toFixed(2)} kg/m²`;
+    if (noteEl) {
+      noteEl.textContent = `${label} (référence usuelle : 18.5 – 24.9 kg/m²)`;
+      noteEl.setAttribute(`data-status`, status === `alert` ? `alert` : `ok`);
+    }
+    if (chipEl) {
+      chipEl.textContent = label;
+      chipEl.setAttribute(`data-status`, status);
+    }
+    if (cardEl) cardEl.setAttribute(`data-status`, status);
+    if (outEl) outEl.textContent = `Patient(e) : ${nom} | IMC = ${imc.toFixed(2)} kg/m²`;
+
+    if (markerEl) {
+      const pct = Math.min(1, Math.max(0, (imc - 12) / (40 - 12)));
+      markerEl.setAttribute(`cx`, (10 + pct * 340).toFixed(1));
+      markerEl.setAttribute(`fill`, status === `ok` ? `var(--tertiary)` : (status === `warn` ? `var(--warning)` : `var(--error)`));
+    }
+
+    saveState();
+  }
+
+  function updatePerfusion() {
+    const volEl = document.getElementById(`perf-vol`);
+    const hEl = document.getElementById(`perf-heures`);
+    const gttEl = document.getElementById(`perf-gtt`);
+    if (!volEl || !hEl || !gttEl) return;
+
+    const vol = parseFloat(volEl.value);
+    const heures = parseFloat(hEl.value);
+    const gtt = parseInt(gttEl.value, 10);
+
+    if (!isNaN(vol)) appState.perfVol = vol;
+    if (!isNaN(heures)) appState.perfHeures = heures;
+    if (!isNaN(gtt)) appState.perfGtt = gtt;
+
+    const mlhEl = document.getElementById(`perf-mlh`);
+    const gttminEl = document.getElementById(`perf-gttmin`);
+    const outEl = document.getElementById(`perf-console`);
+
+    if (isNaN(vol) || isNaN(heures) || vol <= 0 || heures <= 0) {
+      if (mlhEl) mlhEl.textContent = `—`;
+      if (gttminEl) gttminEl.textContent = `—`;
+      if (outEl) outEl.textContent = `Saisissez un volume et une durée strictement positifs.`;
+      return;
+    }
+
+    const mlh = vol / heures;
+    const gttmin = Math.round((vol * gtt) / (heures * 60));
+
+    if (mlhEl) mlhEl.textContent = `${mlh.toFixed(1)} mL/h`;
+    if (gttminEl) gttminEl.textContent = `${gttmin} gtt/min`;
+    if (outEl) outEl.textContent = `Perfusion ${vol} mL sur ${heures.toFixed(1)} h : ${mlh.toFixed(1)} mL/h (environ ${gttmin} gtt/min)`;
+
+    saveState();
+  }
+
+  function updateUED() {
+    const ccEl = document.getElementById(`ued-cc`);
+    const exEl = document.getElementById(`ued-exam`);
+    if (!ccEl || !exEl) return;
+
+    const cc = Math.min(20, Math.max(0, parseFloat(ccEl.value) || 0));
+    const exam = Math.min(20, Math.max(0, parseFloat(exEl.value) || 0));
+
+    appState.uedCc = cc;
+    appState.uedExam = exam;
+
+    const partCc = 0.40 * cc;
+    const partEx = 0.60 * exam;
+    const moy = partCc + partEx;
+    const valid = moy >= 10.0;
+
+    const moyEl = document.getElementById(`ued-moy`);
+    const brkEl = document.getElementById(`ued-breakdown`);
+    const cardEl = document.getElementById(`ued-card`);
+    const chipEl = document.getElementById(`ued-chip`);
+    const outEl = document.getElementById(`ued-console`);
+    const barCc = document.getElementById(`ued-bar-cc`);
+    const barEx = document.getElementById(`ued-bar-ex`);
+
+    if (moyEl) moyEl.textContent = `${moy.toFixed(2)} / 20`;
+    if (brkEl) brkEl.textContent = `Contribution : ${partCc.toFixed(2)} pts (CC) + ${partEx.toFixed(2)} pts (Examen)`;
+    if (cardEl) cardEl.setAttribute(`data-status`, valid ? `ok` : `alert`);
+    if (chipEl) {
+      chipEl.setAttribute(`data-status`, valid ? `ok` : `alert`);
+      chipEl.textContent = valid ? `Validé (≥ 10/20)` : `À rattraper (< 10/20)`;
+    }
+    if (outEl) outEl.textContent = `Moyenne UED 131 = ${moy.toFixed(2)} / 20`;
+    if (barCc) barCc.style.width = `${(partCc / 20) * 100}%`;
+    if (barEx) barEx.style.width = `${(partEx / 20) * 100}%`;
+
+    saveState();
+  }
+
+  function renderChecklist() {
+    let done = 0;
+    const total = appState.checklist.length;
+    appState.checklist.forEach(function (checked, idx) {
+      const label = document.querySelector(`.check-item[data-check="${idx}"]`);
+      if (!label) return;
+      const box = label.querySelector(`input[type="checkbox"]`);
+      if (box) box.checked = checked;
+      label.classList.toggle(`is-done`, checked);
+      if (checked) done += 1;
+    });
+
+    const chip = document.getElementById(`progress-chip`);
+    const fill = document.getElementById(`progress-fill`);
+    if (chip) {
+      chip.textContent = `${done} / ${total} étapes validées`;
+      chip.setAttribute(`data-status`, done === total ? `ok` : `info`);
+    }
+    if (fill) {
+      fill.style.width = `${(done / total) * 100}%`;
+    }
+  }
+
+  function toggleCheck(idx, checked) {
+    appState.checklist[idx] = !!checked;
+    renderChecklist();
+    saveState();
+  }
+
+  function resetProgress(btn) {
+    if (!btn) return;
+    if (btn.dataset.armed !== `true`) {
+      btn.dataset.armed = `true`;
+      btn.textContent = `Cliquer à nouveau pour confirmer`;
+      return;
+    }
+    btn.dataset.armed = `false`;
+    btn.textContent = `Réinitialiser le suivi`;
+    appState.checklist = [false, false, false, false, false, false, false];
+    appState.ex3Tested = [false, false, false, false];
+    appState.varStep = 0;
+    renderChecklist();
+    renderEx3();
+    renderVariablesStep();
+    saveState();
+  }
+
+  function applyStateToDOM() {
+    selectPhase(appState.selectedPhase || 0);
+    renderVariablesStep();
+    renderEx3();
+    updateDivisions();
+
+    const st = document.getElementById(`slider-temp`);
+    const it = document.getElementById(`input-temp`);
+    const sta = document.getElementById(`slider-tas`);
+    const ita = document.getElementById(`input-tas`);
+    const ss = document.getElementById(`slider-spo2`);
+    const is = document.getElementById(`input-spo2`);
+    if (st) st.value = appState.temp;
+    if (it) it.value = appState.temp;
+    if (sta) sta.value = appState.tas;
+    if (ita) ita.value = appState.tas;
+    if (ss) ss.value = appState.spo2;
+    if (is) is.value = appState.spo2;
+    updateVitalsUI();
+
+    const nomEl = document.getElementById(`imc-nom`);
+    const mEl = document.getElementById(`imc-masse`);
+    const tEl = document.getElementById(`imc-taille`);
+    if (nomEl) nomEl.value = appState.imcNom;
+    if (mEl) mEl.value = appState.imcMasse;
+    if (tEl) tEl.value = appState.imcTaille;
+    updateIMC();
+
+    const pv = document.getElementById(`perf-vol`);
+    const ph = document.getElementById(`perf-heures`);
+    const pg = document.getElementById(`perf-gtt`);
+    if (pv) pv.value = appState.perfVol;
+    if (ph) ph.value = appState.perfHeures;
+    if (pg) pg.value = appState.perfGtt;
+    updatePerfusion();
+
+    const uc = document.getElementById(`ued-cc`);
+    const ue = document.getElementById(`ued-exam`);
+    if (uc) uc.value = appState.uedCc;
+    if (ue) ue.value = appState.uedExam;
+    updateUED();
+
+    renderChecklist();
+  }
+
+  function initScrollReveal() {
+    const els = document.querySelectorAll(`.reveal`);
+    if (!(`IntersectionObserver` in window)) return;
+    els.forEach(function (el) { el.classList.add(`is-hidden`); });
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove(`is-hidden`);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  async function initApp() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          appState = Object.assign({}, appState, saved);
+        }
+      } catch (e) {
+        // Use defaults
+      }
+    }
+
+    applyStateToDOM();
+    initScrollReveal();
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+
+  initApp();
+</script>
+</body>
+</html>
