@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="vitals">
+<title>Cours 02 &amp; TP 02 : Décider et Répéter en Python — INFSP Paramédical</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Vitals base surfaces & ink + vivid academic clinical accents */
+  --background: #ffffff;
+  --surface-container-low: #f0f9fa;
+  --surface-container: #e0f2f5;
+  --surface-container-high: #cce9ee;
+
+  --on-surface: #14252e;
+  --on-surface-variant: #415963;
+
+  --outline: #6c8791;
+  --outline-variant: #cde0e4;
+
+  /* Vivid distinctive clinical-academic palette (WCAG AA compliant) */
+  --primary: #00778a;
+  --primary-hover: #005f6e;
+  --on-primary: #ffffff;
+  --primary-container: #daf3f7;
+  --on-primary-container: #004e5a;
+
+  --secondary: #0f5e38;
+  --tertiary: #0e8a52;
+  --accent-indigo: #3b49df;
+  --accent-indigo-soft: #eef0ff;
+  --accent-amber: #b45309;
+  --accent-amber-soft: #fef3c7;
+  --accent-coral: #d92d54;
+  --accent-coral-soft: #ffe4ea;
+  --error: #be123c;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #00778a;
+  --data-2: #0e8a52;
+  --data-3: #d97706;
+  --data-4: #3b49df;
+  --data-5: #d92d54;
+  --data-context: #9fb7be;
+
+  /* Code editor & Colab console tokens */
+  --code-bg: #0f172a;
+  --code-surface: #1e293b;
+  --code-border: #334155;
+  --code-ink: #f1f5f9;
+  --code-muted: #94a3b8;
+  --syn-kw: #38bdf8;
+  --syn-fn: #c084fc;
+  --syn-str: #34d399;
+  --syn-num: #fbbf24;
+  --syn-op: #fb7185;
+  --console-bg: #090e1a;
+  --console-out: #6ee7b7;
+  --console-err: #fda4af;
+
+  /* Fonts */
+  --font-headline: 'Figtree', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Figtree', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shape */
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  /* Vitals treatments */
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 2px 6px rgba(20, 37, 46, 0.06), 0 10px 24px rgba(0, 119, 138, 0.07);
+
+  /* 3. Shared tokens */
+  --positive: #0e8a52;
+  --warning: #b45309;
+  --focus: #00778a;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.5rem);
+  --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.25rem);
+  --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  color: var(--on-surface);
+  margin: 0;
+}
+.title {
+  font-size: var(--display-size);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.section-title {
+  font-size: var(--headline-size);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.subhead {
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-sm) 0 0;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+}
+.kicker[data-tone="indigo"] {
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+}
+.kicker[data-tone="emerald"] {
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  border: 1px solid var(--tertiary);
+}
+.kicker[data-tone="amber"] {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+.kicker[data-tone="coral"] {
+  background: var(--accent-coral-soft);
+  color: var(--error);
+}
+
+code.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-container);
+  color: var(--on-primary-container);
+  padding: 0.1em 0.4em;
+  border-radius: 0.35rem;
+  font-weight: 500;
+}
+
+/* Academic Masthead & Hero */
+.academic-banner {
+  background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--background) 65%, var(--accent-indigo-soft) 100%);
+  border: var(--card-border);
+  border-left: 6px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--card-lift);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+.academic-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.meta-pill {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.meta-pill .meta-label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.meta-pill .meta-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--on-surface);
+}
+
+/* Progress & Navigation Ribbon */
+.progress-panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--tertiary), var(--accent-indigo));
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-primary-container);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 36px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+
+/* Status Cards & Chips (Vitals Defining Treatments) */
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+.status-card[data-status="warn"] { border-left-color: var(--accent-amber); }
+.status-card[data-status="indigo"] { border-left-color: var(--accent-indigo); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  border: 1px solid var(--tertiary);
+}
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.chip[data-status="warn"] {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+.chip[data-status="alert"] {
+  background: var(--accent-coral-soft);
+  color: var(--error);
+  border-color: var(--error);
+}
+.chip[data-status="indigo"] {
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+}
+
+/* Section Layout */
+.lesson-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+}
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  border-bottom: 2px solid var(--outline-variant);
+  padding-bottom: var(--space-md);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Buttons & Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-emerald {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+.btn-emerald:hover { background: var(--secondary); }
+.btn-indigo {
+  background: var(--accent-indigo);
+  color: var(--on-primary);
+}
+.btn-indigo:hover { opacity: 0.92; }
+.btn-danger {
+  background: var(--error);
+  color: var(--on-error);
+}
+.btn-secondary {
+  background: var(--background);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background: var(--surface-container-low); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Inputs & Labels */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.field-input, .field-select {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.95rem;
+}
+.field-select { padding-right: var(--space-xl); }
+.field-input:focus, .field-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-container);
+  border-color: var(--primary);
+}
+
+.input-row-aligned {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+/* Interactive Python Lab Panel */
+.py-lab {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  border: 2px solid var(--code-border);
+  box-shadow: var(--card-lift);
+}
+.py-lab-bar {
+  background: var(--code-surface);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--code-border);
+}
+.py-lab-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--syn-kw);
+}
+.py-editor {
+  width: 100%;
+  min-height: 170px;
+  padding: var(--space-md);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 4;
+}
+.py-editor:focus { outline: 2px solid var(--syn-kw); outline-offset: -2px; }
+.py-io-bar {
+  background: var(--code-surface);
+  padding: var(--space-md);
+  border-top: 1px solid var(--code-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.py-io-bar label {
+  color: var(--code-ink);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.py-io-bar input, .py-io-bar textarea {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: 1px solid var(--code-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  min-height: 44px;
+}
+.py-console {
+  background: var(--console-bg);
+  padding: var(--space-md);
+  border-top: 1px solid var(--code-border);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  min-height: 92px;
+  max-height: 260px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: var(--console-out);
+}
+.py-console.is-error { color: var(--console-err); }
+.py-console-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--code-muted);
+  margin-bottom: var(--space-xs);
+}
+
+/* Highlighted interactive code lines (for glycémie / indentation visualizers) */
+.code-trace-box {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+.code-line {
+  display: block;
+  padding: 0.15rem var(--space-sm);
+  border-radius: 0.25rem;
+  border-left: 3px solid transparent;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.code-line.is-active {
+  background: var(--code-surface);
+  border-left-color: var(--syn-str);
+}
+.code-line.is-alert {
+  background: var(--code-surface);
+  border-left-color: var(--syn-op);
+}
+.kw { color: var(--syn-kw); font-weight: 700; }
+.fn { color: var(--syn-fn); }
+.str { color: var(--syn-str); }
+.num { color: var(--syn-num); }
+.com { color: var(--code-muted); font-style: italic; }
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+.data-table th {
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+  text-align: left;
+  padding: var(--space-md);
+  border-bottom: 2px solid var(--outline-variant);
+}
+.data-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Flash Recall Cards */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.quiz-opt {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover {
+  background: var(--surface-container-low);
+  border-color: var(--primary);
+}
+.quiz-opt.is-correct {
+  background: var(--surface-container-low);
+  border: 2px solid var(--tertiary);
+  color: var(--secondary);
+}
+.quiz-opt.is-wrong {
+  background: var(--accent-coral-soft);
+  border: 2px solid var(--error);
+  color: var(--error);
+}
+.feedback-note {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: none;
+}
+.feedback-note.is-visible { display: block; }
+.feedback-note.ok { background: var(--surface-container-low); color: var(--secondary); border-left: 3px solid var(--tertiary); }
+.feedback-note.err { background: var(--accent-coral-soft); color: var(--error); border-left: 3px solid var(--error); }
+
+/* SVG Visual Diagrams */
+.clinical-svg-box {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.clinical-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-caption {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+/* SVG class tokens (zero inline hex in body) */
+.svg-bg { fill: var(--background); }
+.svg-wash { fill: var(--surface-container-low); }
+.svg-band-ok { fill: var(--tertiary); fill-opacity: 0.14; }
+.svg-band-warn { fill: var(--data-3); fill-opacity: 0.14; }
+.svg-band-alert { fill: var(--error); fill-opacity: 0.12; }
+.svg-stroke-teal { stroke: var(--primary); stroke-width: 2.5; fill: none; }
+.svg-stroke-ok { stroke: var(--tertiary); stroke-width: 2.5; fill: none; }
+.svg-stroke-alert { stroke: var(--error); stroke-width: 2.5; fill: none; }
+.svg-stroke-indigo { stroke: var(--accent-indigo); stroke-width: 2.5; fill: none; }
+.svg-stroke-outline { stroke: var(--outline); stroke-width: 1.5; fill: none; }
+.svg-stroke-grid { stroke: var(--outline-variant); stroke-width: 1; }
+.svg-fill-teal { fill: var(--primary); }
+.svg-fill-ok { fill: var(--tertiary); }
+.svg-fill-warn { fill: var(--data-3); }
+.svg-fill-alert { fill: var(--error); }
+.svg-fill-indigo { fill: var(--accent-indigo); }
+.svg-fill-ink { fill: var(--on-surface); }
+.svg-fill-muted { fill: var(--on-surface-variant); }
+.svg-fill-white { fill: var(--background); }
+.svg-txt { font-family: var(--font-label); font-size: 12px; fill: var(--on-surface); font-weight: 700; }
+.svg-txt-sm { font-family: var(--font-label); font-size: 10.5px; fill: var(--on-surface-variant); font-weight: 600; }
+.svg-txt-white { font-family: var(--font-label); font-size: 11px; fill: var(--background); font-weight: 700; }
+.svg-mono { font-family: var(--font-mono); font-size: 11px; fill: var(--on-surface); font-weight: 600; }
+
+/* Range Chips Sequence */
+.range-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.range-pill {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--primary);
+}
+
+/* TP Exercise Selector Cards */
+.tp-exercise {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: 5px solid var(--accent-indigo);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.tp-exercise[data-done="true"] {
+  border-left-color: var(--tertiary);
+}
+.tp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Key-Figure Metric Row */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.metric-box {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.metric-box[data-tone="ok"] { border-left-color: var(--tertiary); }
+.metric-box[data-tone="alert"] { border-left-color: var(--error); }
+.metric-box[data-tone="indigo"] { border-left-color: var(--accent-indigo); }
+.metric-box .m-lbl {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+.metric-box .m-val {
+  font-family: var(--font-headline);
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin-top: var(--space-xs);
+}
+
+/* Footer */
+.academic-footer {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--surface-container-low);
+  border-top: 2px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .academic-banner { grid-template-columns: minmax(0, 1fr); }
+  .two-col { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .academic-banner { padding: var(--space-lg); }
+  .academic-meta-grid { grid-template-columns: minmax(0, 1fr); }
+  .tp-exercise { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+<main class="page-grid">
+
+  <!-- HERO ACADEMIQUE -->
+  <header class="academic-banner">
+    <div>
+      <span class="kicker">INFSP El-Oued · Filière Soins · Semestre 1</span>
+      <h1 class="title" style="margin-top: var(--space-sm);">Décider (<code class="inline-code">if</code>) et Répéter (<code class="inline-code">for</code>, <code class="inline-code">while</code>) en Python</h1>
+      <p class="lede">Laboratoire interactif du <strong>Cours 02 &amp; TP 02</strong> pour les étudiants en <strong>Infirmier de Santé Publique (ISP) &amp; LSP</strong> : schémas cliniques visuels, simulateurs médicaux et exécution réelle de code Python.</p>
+      <div class="academic-meta-grid">
+        <div class="meta-pill">
+          <span class="meta-label">Enseignante</span>
+          <span class="meta-val">Zouhira Ghenaim</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Durée de la séance</span>
+          <span class="meta-val">3h00 (Cours + TP Colab)</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Matière</span>
+          <span class="meta-val">Programmation appliquée</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Notebook TP</span>
+          <span class="meta-val">TP02_Python_INFSP_ISP_LSP.ipynb</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clinical-Computing Explanatory SVG -->
+    <div class="clinical-svg-box">
+      <svg viewBox="0 0 380 250" aria-hidden="true">
+        <rect x="4" y="4" width="372" height="242" rx="12" class="svg-bg svg-stroke-outline"/>
+        <rect x="18" y="18" width="160" height="58" rx="8" class="svg-wash svg-stroke-teal"/>
+        <text x="98" y="42" text-anchor="middle" class="svg-txt">1. Mesure Clinique</text>
+        <text x="98" y="60" text-anchor="middle" class="svg-mono">temp, glycémie, IMC</text>
+
+        <line x1="178" y1="47" x2="210" y2="47" class="svg-stroke-teal"/>
+        <polygon points="210,42 220,47 210,52" class="svg-fill-teal"/>
+
+        <rect x="220" y="18" width="142" height="58" rx="8" class="svg-band-ok svg-stroke-ok"/>
+        <text x="291" y="42" text-anchor="middle" class="svg-txt">2. Décision (if)</text>
+        <text x="291" y="60" text-anchor="middle" class="svg-mono">if / elif / else</text>
+
+        <line x1="291" y1="76" x2="291" y2="108" class="svg-stroke-indigo"/>
+        <polygon points="286,108 291,118 296,108" class="svg-fill-indigo"/>
+
+        <rect x="200" y="118" width="162" height="60" rx="8" class="svg-wash svg-stroke-indigo"/>
+        <text x="281" y="142" text-anchor="middle" class="svg-txt">3. Répétition (for/while)</text>
+        <text x="281" y="160" text-anchor="middle" class="svg-mono">Cohorte · Suivi horaire</text>
+
+        <line x1="200" y1="148" x2="168" y2="148" class="svg-stroke-alert"/>
+        <polygon points="168,143 158,148 168,153" class="svg-fill-alert"/>
+
+        <rect x="18" y="118" width="140" height="60" rx="8" class="svg-band-alert svg-stroke-alert"/>
+        <text x="88" y="142" text-anchor="middle" class="svg-txt">4. Alerte &amp; Soins</text>
+        <text x="88" y="160" text-anchor="middle" class="svg-mono">Seuil &amp; Moyenne</text>
+
+        <!-- Pulse waveform footer -->
+        <polyline points="20,215 80,215 95,192 108,232 122,202 135,215 245,215 260,192 273,232 287,202 300,215 360,215" class="svg-stroke-teal"/>
+        <text x="190" y="238" text-anchor="middle" class="svg-txt-sm">Logique algorithmique appliquée aux soins infirmiers et au laboratoire</text>
+      </svg>
+    </div>
+  </header>
+
+  <!-- PROGRESSION & SOMMAIRE -->
+  <section class="progress-panel" aria-label="Navigation et progression du cours">
+    <div class="progress-top">
+      <div>
+        <strong style="font-family: var(--font-headline); font-size: 1.05rem;">Tableau de progression de la séance</strong>
+        <span id="progress-summary" class="svg-caption" style="margin-left: var(--space-sm);">0 / 10 activités validées</span>
+      </div>
+      <div class="btn-row">
+        <span class="chip" id="progress-badge" data-status="info">Démarrage</span>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Réinitialiser le suivi</button>
+      </div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-aria">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <nav class="toc-links" aria-label="Accès rapide aux chapitres">
+      <a class="toc-link" href="#sec-rappel">0. Rappel Cours 01</a>
+      <a class="toc-link" href="#sec-if">1. Conditions if / elif / else</a>
+      <a class="toc-link" href="#sec-for">2. Boucle for &amp; range()</a>
+      <a class="toc-link" href="#sec-while">3. Boucle while &amp; Sécurité</a>
+      <a class="toc-link" href="#sec-tp">4. TP 02 (Exercices 1 à 7)</a>
+      <a class="toc-link" href="#sec-sandbox">5. Console Python Libre</a>
+    </nav>
+  </section>
+
+  <!-- PLANIFICATION DE LA SEANCE -->
+  <section class="lesson-section" aria-labelledby="title-plan">
+    <div class="section-header">
+      <span class="kicker">Organisation pédagogique · 3h00</span>
+      <h2 class="section-title" id="title-plan">Déroulé complet de la séance Cours 02 &amp; TP 02</h2>
+      <p class="lede">Après avoir appris à stocker des variables et calculer en Python (Cours 01), cette séance rend vos programmes <strong>intelligents</strong> (décisions cliniques) et <strong>répétitifs</strong> (traitement automatique de cohortes).</p>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Horaire</th>
+            <th>Phase</th>
+            <th>Contenu &amp; Activités</th>
+            <th>Modalité</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tabular"><strong>0h00 – 0h15</strong></td>
+            <td>Rappel du Cours 01</td>
+            <td>Révision rapide : <code class="inline-code">input()</code> + conversion <code class="inline-code">float()</code>, opérateurs de comparaison (<code class="inline-code">&gt;=</code>, <code class="inline-code">==</code>) et connecteurs logiques (<code class="inline-code">and</code>, <code class="inline-code">or</code>).</td>
+            <td><span class="chip" data-status="info">Questions flash</span></td>
+          </tr>
+          <tr>
+            <td class="tabular"><strong>0h15 – 1h20</strong></td>
+            <td>Cours 02 (Décisions &amp; Boucles)</td>
+            <td>Structure <code class="inline-code">if / elif / else</code>, rôle de l'indentation, boucle bornée <code class="inline-code">for + range()</code>, boucle conditionnelle <code class="inline-code">while</code> et prévention des boucles infinies.</td>
+            <td><span class="chip" data-status="indigo">Cours interactif</span></td>
+          </tr>
+          <tr>
+            <td class="tabular"><strong>1h20 – 1h30</strong></td>
+            <td>Pause courte</td>
+            <td>Pause de 10 minutes avant la mise en pratique.</td>
+            <td><span class="chip" data-status="warn">10 min</span></td>
+          </tr>
+          <tr>
+            <td class="tabular"><strong>1h30 – 2h45</strong></td>
+            <td>TP 02 sur Google Colab</td>
+            <td>Réalisation des 7 exercices progressifs (triage glycémique, IMC OMS, heures de prise, suivi de 5 patients, validation, décroissance de dose).</td>
+            <td><span class="chip">Individuel / Binôme</span></td>
+          </tr>
+          <tr>
+            <td class="tabular"><strong>2h45 – 3h00</strong></td>
+            <td>Correction &amp; Partage</td>
+            <td>Correction collective des exercices clés et partage du lien Google Colab à l'enseignante.</td>
+            <td><span class="chip" data-status="info">Mise en commun</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 0 : RAPPEL COURS 01 -->
+  <section class="lesson-section" id="sec-rappel" aria-labelledby="title-rappel">
+    <div class="section-header">
+      <span class="kicker" data-tone="indigo">0h00 – 0h15 · Pré-requis</span>
+      <h2 class="section-title" id="title-rappel">Rappel Express du Cours 01 : Questions Flash</h2>
+      <p class="lede">Vérifiez vos bases sur <code class="inline-code">float(input())</code>, les comparaisons et les opérateurs <code class="inline-code">and</code> / <code class="inline-code">or</code> avant d'aborder les conditions.</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="status-card" data-status="indigo">
+        <span class="kicker" data-tone="indigo">Question 1</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Conversion d'une saisie clinique</h3>
+        <p>Quelle instruction permet de lire une température décimale (ex. <code class="inline-code">38.5</code>) utilisable dans un calcul ?</p>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q1', 0, this)">A. <code class="inline-code">temp = input("Température : ")</code></button>
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q1', 1, this)">B. <code class="inline-code">temp = float(input("Température : "))</code></button>
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q1', 2, this)">C. <code class="inline-code">temp = str(input("Température : "))</code></button>
+        </div>
+        <div class="feedback-note" id="fb-q1"></div>
+      </article>
+
+      <article class="status-card" data-status="indigo">
+        <span class="kicker" data-tone="indigo">Question 2</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Connecteur logique <code class="inline-code">and</code></h3>
+        <p>Si <code class="inline-code">imc = 22.4</code>, que vaut l'expression <code class="inline-code">(imc &gt;= 18.5) and (imc &lt; 25)</code> ?</p>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q2', 0, this)">A. <code class="inline-code">True</code> (Vrai)</button>
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q2', 1, this)">B. <code class="inline-code">False</code> (Faux)</button>
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q2', 2, this)">C. <code class="inline-code">22.4</code></button>
+        </div>
+        <div class="feedback-note" id="fb-q2"></div>
+      </article>
+
+      <article class="status-card" data-status="indigo">
+        <span class="kicker" data-tone="indigo">Question 3</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Connecteur logique <code class="inline-code">or</code></h3>
+        <p>Pour rejeter une température aberrante (&lt; 30 °C ou &gt; 45 °C), quelle condition est vraie si <code class="inline-code">temp = 385</code> ?</p>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q3', 0, this)">A. <code class="inline-code">temp &lt; 30 and temp &gt; 45</code></button>
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q3', 1, this)">B. <code class="inline-code">temp &lt; 30 or temp &gt; 45</code></button>
+          <button type="button" class="quiz-opt" onclick="answerQuiz('q3', 2, this)">C. <code class="inline-code">temp == 38.5</code></button>
+        </div>
+        <div class="feedback-note" id="fb-q3"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 1 : IF / ELIF / ELSE -->
+  <section class="lesson-section" id="sec-if" aria-labelledby="title-if">
+    <div class="section-header">
+      <span class="kicker">2.1 · Structure conditionnelle</span>
+      <h2 class="section-title" id="title-if">Prendre des décisions cliniques avec <code class="inline-code">if</code>, <code class="inline-code">elif</code>, <code class="inline-code">else</code></h2>
+      <p class="lede">En soins infirmiers comme en laboratoire, on agit selon des seuils mesurés. Python évalue les conditions de haut en bas et <strong>s'arrête dès la première condition vraie</strong> (<code class="inline-code">True</code>).</p>
+    </div>
+
+    <!-- Deux Règles d'Or + Anatomie visuelle -->
+    <div class="two-col">
+      <article class="status-card" data-status="warn">
+        <span class="kicker" data-tone="amber">Deux règles d'or obligatoires</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">1. Les deux points (<code class="inline-code">:</code>) &amp; 2. L'indentation (4 espaces)</h3>
+        <ul style="padding-left: 1.2rem; margin: var(--space-sm) 0;">
+          <li><strong>Règle 1 :</strong> Chaque ligne <code class="inline-code">if</code>, <code class="inline-code">elif</code> et <code class="inline-code">else</code> se termine obligatoirement par <code class="inline-code">:</code>.</li>
+          <li><strong>Règle 2 :</strong> Toutes les instructions appartenant au bloc doivent être décalées de <strong>4 espaces</strong> (ou <code class="inline-code">Tab</code>). Dès qu'on revient à gauche, le bloc est terminé.</li>
+        </ul>
+        <p style="margin-bottom: var(--space-sm);"><strong>Testez en direct :</strong> Choisissez une version du code pour observer l'erreur Python exacte ou son exécution correcte.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="testGoldenRule('valid')">Code valide</button>
+          <button type="button" class="btn btn-danger" onclick="testGoldenRule('no_colon')">Oubli des « : »</button>
+          <button type="button" class="btn btn-danger" onclick="testGoldenRule('bad_indent')">Oubli d'indentation</button>
+        </div>
+        <div class="py-console" id="golden-rule-console" style="margin-top: var(--space-md); border-radius: var(--rounded);">
+          <span class="py-console-label">Diagnostic interpréteur Python</span>Cliquez sur un bouton ci-dessus pour inspecter la syntaxe.
+        </div>
+      </article>
+
+      <!-- Schéma SVG Organigramme Glycémie -->
+      <div class="clinical-svg-box">
+        <svg viewBox="0 0 420 270" aria-hidden="true" id="svg-glyc-diagram">
+          <rect x="2" y="2" width="416" height="266" rx="10" class="svg-bg svg-stroke-outline"/>
+          <text x="210" y="24" text-anchor="middle" class="svg-txt">Échelle clinique : Glycémie à jeun (g/L) &amp; Cascade if/elif/else</text>
+
+          <!-- Reference bands -->
+          <rect x="20" y="42" width="90" height="44" rx="4" class="svg-band-alert svg-stroke-alert"/>
+          <text x="65" y="61" text-anchor="middle" class="svg-txt">&lt; 0.70</text>
+          <text x="65" y="77" text-anchor="middle" class="svg-txt-sm">Hypoglycémie</text>
+
+          <rect x="114" y="42" width="96" height="44" rx="4" class="svg-band-ok svg-stroke-ok"/>
+          <text x="162" y="61" text-anchor="middle" class="svg-txt">0.70 – 1.10</text>
+          <text x="162" y="77" text-anchor="middle" class="svg-txt-sm">Normale</text>
+
+          <rect x="214" y="42" width="92" height="44" rx="4" class="svg-band-warn svg-stroke-outline"/>
+          <text x="260" y="61" text-anchor="middle" class="svg-txt">1.11 – 1.25</text>
+          <text x="260" y="77" text-anchor="middle" class="svg-txt-sm">À surveiller</text>
+
+          <rect x="310" y="42" width="90" height="44" rx="4" class="svg-band-alert svg-stroke-alert"/>
+          <text x="355" y="61" text-anchor="middle" class="svg-txt">&ge; 1.26</text>
+          <text x="355" y="77" text-anchor="middle" class="svg-txt-sm">Diabétique</text>
+
+          <!-- Pointer indicator moved dynamically by JS -->
+          <g id="glyc-svg-pointer" transform="translate(162, 92)">
+            <polygon points="0,0 -7,12 7,12" class="svg-fill-teal"/>
+            <rect x="-32" y="13" width="64" height="22" rx="4" class="svg-fill-teal"/>
+            <text x="0" y="28" text-anchor="middle" class="svg-txt-white" id="glyc-svg-val">0.95 g/L</text>
+          </g>
+
+          <!-- Astuce flow box -->
+          <rect x="20" y="142" width="380" height="112" rx="8" class="svg-wash svg-stroke-teal"/>
+          <text x="34" y="164" class="svg-txt">Pourquoi inutile d'écrire « 0.70 &lt;= glycemie &lt;= 1.10 » ?</text>
+          <text x="34" y="185" class="svg-mono">1. Python teste d'abord : if glycemie &lt; 0.70</text>
+          <text x="34" y="205" class="svg-mono">2. S'il passe au 1er elif, le cas &lt; 0.70 est DÉJÀ écarté !</text>
+          <text x="34" y="225" class="svg-mono">3. Donc elif glycemie &lt;= 1.10 suffit pour [0.70 ; 1.10].</text>
+          <text x="34" y="244" class="svg-txt-sm">Première condition vraie trouvée = fin immédiate du bloc.</text>
+        </svg>
+        <span class="svg-caption">Schéma interactif : déplacez le curseur ci-dessous pour voir la branche active sur l'échelle OMS.</span>
+      </div>
+    </div>
+
+    <!-- Simulateur interactif Glycémie + Traceur Python -->
+    <article class="status-card" id="card-glyc-sim">
+      <div class="two-col">
+        <div>
+          <span class="kicker">Simulateur clinique · Triage glycémique</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Testez le script Python sur une glycémie à jeun</h3>
+          <div class="input-row-aligned" style="margin-top: var(--space-md);">
+            <div class="field-group" style="flex: 1 1 200px;">
+              <label class="field-label" for="glyc-slider">Curseur glycémie (g/L)</label>
+              <input type="range" id="glyc-slider" min="0.30" max="2.10" step="0.01" value="0.95" oninput="syncGlycFromSlider(this.value)" style="min-height: 44px;">
+            </div>
+            <div class="field-group" style="width: 130px;">
+              <label class="field-label" for="glyc-number">Valeur (g/L)</label>
+              <input type="number" id="glyc-number" class="field-input" min="0.30" max="2.10" step="0.01" value="0.95" oninput="syncGlycFromNumber(this.value)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="runGlycemiePython()">Exécuter Python</button>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="setGlycPreset(0.55)">Tester 0.55 (Hypo)</button>
+            <button type="button" class="btn btn-secondary" onclick="setGlycPreset(0.95)">Tester 0.95 (Normal)</button>
+            <button type="button" class="btn btn-secondary" onclick="setGlycPreset(1.18)">Tester 1.18 (Modérée)</button>
+            <button type="button" class="btn btn-secondary" onclick="setGlycPreset(1.42)">Tester 1.42 (Diabète)</button>
+          </div>
+
+          <div class="py-console" id="glyc-console" style="margin-top: var(--space-md); border-radius: var(--rounded);">
+            <span class="py-console-label">Sortie Console Python</span>Glycémie à jeun (g/L) : 0.95
+Glycémie normale
+          </div>
+        </div>
+
+        <div>
+          <span class="kicker" data-tone="emerald">Trace d'exécution ligne par ligne</span>
+          <div class="code-trace-box" style="margin-top: var(--space-sm);" id="glyc-trace-code">
+            <span class="code-line is-active" id="gl-line-1"><span class="fn">glycemie</span> = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"Glycémie à jeun (g/L) : "</span>))</span>
+            <span class="code-line" id="gl-line-2"><span class="kw">if</span> glycemie &lt; <span class="num">0.70</span>:</span>
+            <span class="code-line" id="gl-line-3">&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Alerte : Hypoglycémie"</span>)</span>
+            <span class="code-line is-active" id="gl-line-4"><span class="kw">elif</span> glycemie &lt;= <span class="num">1.10</span>:</span>
+            <span class="code-line is-active" id="gl-line-5">&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Glycémie normale"</span>)</span>
+            <span class="code-line" id="gl-line-6"><span class="kw">elif</span> glycemie &lt; <span class="num">1.26</span>:</span>
+            <span class="code-line" id="gl-line-7">&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Hyperglycémie modérée (à surveiller)"</span>)</span>
+            <span class="code-line" id="gl-line-8"><span class="kw">else</span>:</span>
+            <span class="code-line" id="gl-line-9">&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Seuil diabétique atteint (≥ 1.26 g/L)"</span>)</span>
+          </div>
+          <p id="glyc-explain" style="margin-top: var(--space-sm); font-weight: 600; color: var(--secondary);">Branche activée : <code class="inline-code">elif glycemie &lt;= 1.10:</code> → car 0.95 n'est pas &lt; 0.70, mais est &lt;= 1.10.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 2 : BOUCLE FOR & RANGE() -->
+  <section class="lesson-section" id="sec-for" aria-labelledby="title-for">
+    <div class="section-header">
+      <span class="kicker" data-tone="indigo">2.2 · Boucle bornée</span>
+      <h2 class="section-title" id="title-for">Répéter un nombre connu de fois : <code class="inline-code">for</code> et <code class="inline-code">range()</code></h2>
+      <p class="lede">Lorsque le nombre exact de répétitions est connu d'avance (relever la température pendant 5 jours, traiter 10 tubes, planifier des prises horaires), on utilise <code class="inline-code">for</code> avec <code class="inline-code">range(début, fin_exclue, pas)</code>.</p>
+    </div>
+
+    <!-- Tableau de référence range() -->
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Syntaxe Python</th>
+            <th>Valeurs générées</th>
+            <th>Nombre de tours</th>
+            <th>Règle clé</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="inline-code">range(5)</code></td>
+            <td class="tabular">0, 1, 2, 3, 4</td>
+            <td class="tabular"><strong>5 tours</strong></td>
+            <td>Démarre à 0 par défaut, s'arrête avant 5 (exclu).</td>
+          </tr>
+          <tr>
+            <td><code class="inline-code">range(1, 6)</code></td>
+            <td class="tabular">1, 2, 3, 4, 5</td>
+            <td class="tabular"><strong>5 tours</strong></td>
+            <td>De 1 inclus à 6 exclu.</td>
+          </tr>
+          <tr>
+            <td><code class="inline-code">range(8, 21, 4)</code></td>
+            <td class="tabular">8, 12, 16, 20</td>
+            <td class="tabular"><strong>4 tours</strong></td>
+            <td>De 8 inclus à 21 exclu par pas de +4.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Explorateur interactif range() + Horloge clinique 24h -->
+    <div class="two-col">
+      <article class="status-card" data-status="indigo">
+        <span class="kicker" data-tone="indigo">Explorateur interactif</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Générateur <code class="inline-code">range(début, fin, pas)</code> &amp; Planning de soins</h3>
+        <div class="input-row-aligned" style="margin-top: var(--space-md);">
+          <div class="field-group" style="width: 100px;">
+            <label class="field-label" for="rng-start">Début (inclus)</label>
+            <input type="number" id="rng-start" class="field-input" value="0" min="0" max="24" oninput="updateRangeExplorer()">
+          </div>
+          <div class="field-group" style="width: 100px;">
+            <label class="field-label" for="rng-stop">Fin (exclue)</label>
+            <input type="number" id="rng-stop" class="field-input" value="24" min="1" max="30" oninput="updateRangeExplorer()">
+          </div>
+          <div class="field-group" style="width: 100px;">
+            <label class="field-label" for="rng-step">Pas</label>
+            <input type="number" id="rng-step" class="field-input" value="6" min="1" max="12" oninput="updateRangeExplorer()">
+          </div>
+          <button type="button" class="btn btn-indigo" onclick="runRangePython()">Exécuter Python</button>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="setRangePreset(0, 5, 1)">range(5)</button>
+          <button type="button" class="btn btn-secondary" onclick="setRangePreset(1, 6, 1)">range(1, 6)</button>
+          <button type="button" class="btn btn-secondary" onclick="setRangePreset(0, 24, 6)">Toutes les 6h</button>
+          <button type="button" class="btn btn-secondary" onclick="setRangePreset(8, 21, 4)">8h à 20h / 4h</button>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <span class="field-label">Valeurs générées (<span id="rng-count">4</span> tours) :</span>
+          <div class="range-pills" id="rng-pills"></div>
+        </div>
+
+        <div class="py-console" id="rng-console" style="margin-top: var(--space-md); border-radius: var(--rounded);">
+          <span class="py-console-label">Sortie Python en direct</span>Administration du traitement à 0h00
+Administration du traitement à 6h00
+Administration du traitement à 12h00
+Administration du traitement à 18h00
+        </div>
+      </article>
+
+      <!-- Horloge 24h SVG + Accumulateur -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="clinical-svg-box">
+          <svg viewBox="0 0 380 210" aria-hidden="true" id="svg-clock-24h">
+            <rect x="2" y="2" width="376" height="206" rx="10" class="svg-bg svg-stroke-outline"/>
+            <text x="190" y="24" text-anchor="middle" class="svg-txt">Planning infirmier sur 24h généré par range()</text>
+            <line x1="25" y1="105" x2="355" y2="105" class="svg-stroke-outline"/>
+            <g id="clock-ticks-layer"></g>
+            <text x="190" y="188" text-anchor="middle" class="svg-txt-sm">Chaque point représente une itération de la boucle for heure in range(...)</text>
+          </svg>
+        </div>
+
+        <article class="status-card" data-status="ok">
+          <span class="kicker" data-tone="emerald">Pattern médical · Accumulation</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Calculer une moyenne sur 3 jours</h3>
+          <div class="py-lab" style="margin-top: var(--space-sm);">
+            <div class="py-lab-bar">
+              <span class="py-lab-title">Python · Accumulateur</span>
+              <button type="button" class="btn btn-emerald" onclick="runAccumDemo()">Exécuter</button>
+            </div>
+            <textarea class="py-editor" id="code-accum" aria-label="Code Python accumulateur" style="min-height: 135px;">somme = 0
+for i in range(1, 4):
+    temp = float(input(f"Température jour {i} : "))
+    somme += temp
+print(f"Moyenne sur 3 jours : {somme / 3:.2f} °C")</textarea>
+            <div class="py-io-bar">
+              <label for="in-accum">Températures des 3 jours (séparées par des virgules ou retours à la ligne)</label>
+              <input type="text" id="in-accum" value="37.8, 38.4, 37.2">
+            </div>
+            <div class="py-console" id="out-accum">
+              <span class="py-console-label">Console</span>Cliquez sur « Exécuter » pour voir le calcul de la moyenne.
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : BOUCLE WHILE & SECURITE -->
+  <section class="lesson-section" id="sec-while" aria-labelledby="title-while">
+    <div class="section-header">
+      <span class="kicker" data-tone="coral">2.3 · Boucle conditionnelle</span>
+      <h2 class="section-title" id="title-while">Répéter « tant que » avec <code class="inline-code">while</code> &amp; Prévenir la boucle infinie</h2>
+      <p class="lede">Quand on ignore à l'avance le nombre d'essais nécessaires (contrôle de saisie hospitalier, attente sous un seuil thérapeutique), <code class="inline-code">while condition:</code> répète le bloc tant que la condition reste vraie.</p>
+    </div>
+
+    <div class="two-col">
+      <!-- SVG Hospital Validation -->
+      <div class="clinical-svg-box">
+        <svg viewBox="0 0 400 240" aria-hidden="true">
+          <rect x="2" y="2" width="396" height="236" rx="10" class="svg-bg svg-stroke-outline"/>
+          <text x="200" y="24" text-anchor="middle" class="svg-txt">Contrôle de saisie sécurisé (Dossier Patient)</text>
+
+          <rect x="24" y="44" width="110" height="46" rx="8" class="svg-wash svg-stroke-teal"/>
+          <text x="79" y="64" text-anchor="middle" class="svg-txt">Saisie temp</text>
+          <text x="79" y="80" text-anchor="middle" class="svg-mono">ex: 385 °C</text>
+
+          <line x1="134" y1="67" x2="168" y2="67" class="svg-stroke-teal"/>
+          <polygon points="168,62 178,67 168,72" class="svg-fill-teal"/>
+
+          <rect x="178" y="40" width="198" height="54" rx="8" class="svg-band-warn svg-stroke-outline"/>
+          <text x="277" y="62" text-anchor="middle" class="svg-txt">while temp &lt; 30 or temp &gt; 45:</text>
+          <text x="277" y="80" text-anchor="middle" class="svg-txt-sm">Condition VRAIE si valeur aberrante !</text>
+
+          <!-- Loop back arrow -->
+          <path d="M 277 94 L 277 128 L 79 128 L 79 98" class="svg-stroke-alert"/>
+          <polygon points="74,98 79,90 84,98" class="svg-fill-alert"/>
+          <rect x="118" y="114" width="142" height="24" rx="4" class="svg-band-alert"/>
+          <text x="189" y="130" text-anchor="middle" class="svg-txt">Rejet &amp; nouvelle saisie</text>
+
+          <!-- Exit arrow -->
+          <line x1="277" y1="94" x2="277" y2="170" class="svg-stroke-ok"/>
+          <polygon points="272,170 277,178 282,170" class="svg-fill-ok"/>
+
+          <rect x="150" y="178" width="226" height="44" rx="8" class="svg-band-ok svg-stroke-ok"/>
+          <text x="263" y="198" text-anchor="middle" class="svg-txt">Condition FAUSSE (30 &le; temp &le; 45)</text>
+          <text x="263" y="213" text-anchor="middle" class="svg-mono">Température enregistrée : 38.5 °C</text>
+        </svg>
+        <span class="svg-caption">Sans mise à jour de la variable dans la boucle, la condition reste toujours vraie → boucle infinie (bouton Stop sur Colab).</span>
+      </div>
+
+      <article class="status-card" data-status="alert">
+        <span class="kicker" data-tone="coral">Application hospitalière · Contrôle de saisie</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Simulez une erreur de frappe (<code class="inline-code">385</code> au lieu de <code class="inline-code">38.5</code>)</h3>
+        <div class="py-lab" style="margin-top: var(--space-sm);">
+          <div class="py-lab-bar">
+            <span class="py-lab-title">Python · Contrôle while</span>
+            <button type="button" class="btn btn-primary" onclick="runWhileDemo()">Exécuter</button>
+          </div>
+          <textarea class="py-editor" id="code-while-demo" aria-label="Code Python contrôle de saisie" style="min-height: 135px;">temp = float(input("Température (°C) : "))
+while temp < 30 or temp > 45:
+    print("Valeur aberrante ! Saisissez une température entre 30 et 45 °C.")
+    temp = float(input("Température (°C) : "))
+print(f"Température enregistrée : {temp} °C")</textarea>
+          <div class="py-io-bar">
+            <label for="in-while-demo">Suite des saisies utilisateur (séparées par des virgules)</label>
+            <input type="text" id="in-while-demo" value="385, 12, 38.5">
+          </div>
+          <div class="py-console" id="out-while-demo">
+            <span class="py-console-label">Console</span>Cliquez sur « Exécuter » pour observer le rejet automatique des valeurs 385 et 12.
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4 : TP 02 LES 7 EXERCICES -->
+  <section class="lesson-section" id="sec-tp" aria-labelledby="title-tp">
+    <div class="section-header">
+      <span class="kicker" data-tone="emerald">1h30 – 2h45 · TP 02 sur Google Colab</span>
+      <h2 class="section-title" id="title-tp">Les 7 Exercices Pratiques &amp; Exécution Python Interactive</h2>
+      <p class="lede">Chaque exercice reproduit l'énoncé exact du notebook <code class="inline-code">TP02_Python_INFSP_ISP_LSP.ipynb</code>. Modifiez le code, testez vos propres valeurs cliniques et comparez avec le corrigé type.</p>
+    </div>
+
+    <!-- EXERCICE 1 -->
+    <article class="tp-exercise" id="tp-ex1" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="indigo">Exercice 1</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Indentation et blocs <code class="inline-code">if / else</code></h3>
+        </div>
+        <span class="chip" id="chip-ex1" data-status="info">À tester</span>
+      </div>
+      <p>Prédisez ce qu'affichent le <strong>Programme A</strong> et le <strong>Programme B</strong> pour <code class="inline-code">b = 4</code>, puis changez <code class="inline-code">b = 12</code> pour révéler la différence causée par l'indentation de la ligne <code class="inline-code">a = b</code>.</p>
+      <div class="two-col">
+        <div class="py-lab">
+          <div class="py-lab-bar">
+            <span class="py-lab-title">Programme A (a = b dans else)</span>
+            <button type="button" class="btn btn-primary" onclick="runEx1('A')">Exécuter A</button>
+          </div>
+          <textarea class="py-editor" id="code-ex1-a" aria-label="Programme A exercice 1" style="min-height: 175px;">a = 2
+b = 4
+if b > 10:
+    b = a * b
+else:
+    a = b
+c = a + b
+print(a, b, c)</textarea>
+          <div class="py-console" id="out-ex1-a"><span class="py-console-label">Console A</span>Prêt à exécuter…</div>
+        </div>
+
+        <div class="py-lab">
+          <div class="py-lab-bar">
+            <span class="py-lab-title">Programme B (a = b hors bloc if)</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="setEx1BValue(12)">Tester b = 12</button>
+              <button type="button" class="btn btn-indigo" onclick="runEx1('B')">Exécuter B</button>
+            </div>
+          </div>
+          <textarea class="py-editor" id="code-ex1-b" aria-label="Programme B exercice 1" style="min-height: 175px;">a = 2
+b = 4
+if b > 10:
+    b = a * b
+a = b
+c = a + b
+print(a, b, c)</textarea>
+          <div class="py-console" id="out-ex1-b"><span class="py-console-label">Console B</span>Prêt à exécuter…</div>
+        </div>
+      </div>
+      <div class="status-card" data-status="ok" style="padding: var(--space-md);">
+        <strong>Explication académique :</strong> Avec <code class="inline-code">b = 4</code>, les deux affichent <code class="inline-code">4 4 8</code> car <code class="inline-code">4 &gt; 10</code> est Faux. Mais avec <code class="inline-code">b = 12</code>, dans A (<code class="inline-code">a = b</code> dans <code class="inline-code">else</code>) Python affiche <code class="inline-code">2 24 26</code>, tandis que dans B (<code class="inline-code">a = b</code> désindenté) <code class="inline-code">a = b</code> s'exécute toujours et affiche <code class="inline-code">24 24 48</code> !
+      </div>
+    </article>
+
+    <!-- EXERCICE 2 -->
+    <article class="tp-exercise" id="tp-ex2" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="indigo">Exercice 2</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Température et conservation d'échantillons</h3>
+        </div>
+        <span class="chip" id="chip-ex2" data-status="info">À tester</span>
+      </div>
+      <p>Écrivez un script qui demande une température <code class="inline-code">T</code> (°C) et affiche l'état de l'eau : <code class="inline-code">"SOLIDE (Congelé)"</code> si <code class="inline-code">T &lt; 0</code>, <code class="inline-code">"LIQUIDE"</code> si <code class="inline-code">0 &lt;= T &lt;= 100</code>, et <code class="inline-code">"GAZEUX (Vapeur)"</code> si <code class="inline-code">T &gt; 100</code>.</p>
+      <div class="two-col">
+        <div class="py-lab">
+          <div class="py-lab-bar">
+            <span class="py-lab-title">TP02 · Exercice 2</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="loadExSolution(2)">Corrigé type</button>
+              <button type="button" class="btn btn-primary" onclick="runEx2()">Exécuter</button>
+            </div>
+          </div>
+          <textarea class="py-editor" id="code-ex2" aria-label="Code Python exercice 2">T = float(input("Température de l'échantillon (°C) : "))
+if T < 0:
+    print("SOLIDE (Congelé)")
+elif T <= 100:
+    print("LIQUIDE")
+else:
+    print("GAZEUX (Vapeur)")</textarea>
+          <div class="py-io-bar">
+            <label for="in-ex2">Température T (°C) à tester (-40 à 140)</label>
+            <input type="number" id="in-ex2" value="-18" step="0.5">
+          </div>
+          <div class="py-console" id="out-ex2"><span class="py-console-label">Console</span>Cliquez sur « Exécuter » pour diagnostiquer l'état de l'échantillon.</div>
+        </div>
+
+        <div class="clinical-svg-box">
+          <svg viewBox="0 0 360 220" aria-hidden="true" id="svg-ex2-state">
+            <rect x="2" y="2" width="356" height="216" rx="10" class="svg-bg svg-stroke-outline"/>
+            <text x="180" y="24" text-anchor="middle" class="svg-txt">État physique de l'échantillon hydrique</text>
+            <rect x="24" y="48" width="96" height="90" rx="8" class="svg-wash svg-stroke-indigo" id="ex2-box-solid"/>
+            <text x="72" y="84" text-anchor="middle" class="svg-txt">SOLIDE</text>
+            <text x="72" y="104" text-anchor="middle" class="svg-mono">T &lt; 0 °C</text>
+
+            <rect x="132" y="48" width="96" height="90" rx="8" class="svg-band-ok svg-stroke-ok" id="ex2-box-liquid"/>
+            <text x="180" y="84" text-anchor="middle" class="svg-txt">LIQUIDE</text>
+            <text x="180" y="104" text-anchor="middle" class="svg-mono">0 &le; T &le; 100</text>
+
+            <rect x="240" y="48" width="96" height="90" rx="8" class="svg-band-warn svg-stroke-alert" id="ex2-box-gas"/>
+            <text x="288" y="84" text-anchor="middle" class="svg-txt">GAZEUX</text>
+            <text x="288" y="104" text-anchor="middle" class="svg-mono">T &gt; 100 °C</text>
+
+            <rect x="24" y="156" width="312" height="44" rx="8" class="svg-wash svg-stroke-teal"/>
+            <text x="180" y="183" text-anchor="middle" class="svg-txt" id="ex2-svg-status">État actuel : en attente d'exécution</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- EXERCICE 3 -->
+    <article class="tp-exercise" id="tp-ex3" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="indigo">Exercice 3</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Calcul de l'IMC avec interprétation clinique OMS</h3>
+        </div>
+        <span class="chip" id="chip-ex3" data-status="info">À tester</span>
+      </div>
+      <p>Calculez <code class="inline-code">IMC = masse / (taille ** 2)</code> et affichez la catégorie OMS : Insuffisance pondérale (<code class="inline-code">&lt; 18.5</code>), Corpulence normale (<code class="inline-code">18.5 à &lt; 25</code>), Surpoids (<code class="inline-code">25 à &lt; 30</code>), Obésité (<code class="inline-code">&ge; 30</code>).</p>
+      <div class="two-col">
+        <div class="py-lab">
+          <div class="py-lab-bar">
+            <span class="py-lab-title">TP02 · Exercice 3</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="loadExSolution(3)">Corrigé type</button>
+              <button type="button" class="btn btn-primary" onclick="runEx3()">Exécuter</button>
+            </div>
+          </div>
+          <textarea class="py-editor" id="code-ex3" aria-label="Code Python exercice 3">masse = float(input("Masse (kg) : "))
+taille = float(input("Taille (m) : "))
+IMC = masse / (taille ** 2)
+print(f"IMC = {IMC:.2f} kg/m²")
+if IMC < 18.5:
+    print("Catégorie OMS : Insuffisance pondérale")
+elif IMC < 25:
+    print("Catégorie OMS : Corpulence normale")
+elif IMC < 30:
+    print("Catégorie OMS : Surpoids")
+else:
+    print("Catégorie OMS : Obésité")</textarea>
+          <div class="py-io-bar">
+            <div class="input-row-aligned">
+              <div class="field-group" style="flex: 1 1 130px;">
+                <label for="in-ex3-masse">Masse (kg)</label>
+                <input type="number" id="in-ex3-masse" value="68" step="0.5">
+              </div>
+              <div class="field-group" style="flex: 1 1 130px;">
+                <label for="in-ex3-taille">Taille (m)</label>
+                <input type="number" id="in-ex3-taille" value="1.72" step="0.01">
+              </div>
+            </div>
+          </div>
+          <div class="py-console" id="out-ex3"><span class="py-console-label">Console</span>Cliquez sur « Exécuter » pour calculer l'IMC et son interprétation OMS.</div>
+        </div>
+
+        <div class="clinical-svg-box">
+          <svg viewBox="0 0 380 210" aria-hidden="true">
+            <rect x="2" y="2" width="376" height="206" rx="10" class="svg-bg svg-stroke-outline"/>
+            <text x="190" y="24" text-anchor="middle" class="svg-txt">Zone de référence OMS (18.5 – 25 kg/m²)</text>
+            <!-- Scale bar from IMC 12 to 38 -->
+            <rect x="24" y="60" width="82" height="32" class="svg-band-warn"/>
+            <rect x="106" y="60" width="84" height="32" class="svg-band-ok"/>
+            <rect x="190" y="60" width="64" height="32" class="svg-band-warn"/>
+            <rect x="254" y="60" width="102" height="32" class="svg-band-alert"/>
+            <line x1="24" y1="92" x2="356" y2="92" class="svg-stroke-outline"/>
+            <text x="65" y="80" text-anchor="middle" class="svg-txt-sm">&lt; 18.5</text>
+            <text x="148" y="80" text-anchor="middle" class="svg-txt">Normal</text>
+            <text x="222" y="80" text-anchor="middle" class="svg-txt-sm">25–30</text>
+            <text x="305" y="80" text-anchor="middle" class="svg-txt-sm">&ge; 30</text>
+            <g id="bmi-svg-marker" transform="translate(142, 42)">
+              <polygon points="0,16 -6,4 6,4" class="svg-fill-teal"/>
+              <text x="0" y="-2" text-anchor="middle" class="svg-txt" id="bmi-svg-text">22.99</text>
+            </g>
+            <rect x="24" y="122" width="332" height="62" rx="8" class="svg-wash svg-stroke-teal"/>
+            <text x="190" y="148" text-anchor="middle" class="svg-txt" id="bmi-svg-cat">IMC calculé : 22.99 kg/m²</text>
+            <text x="190" y="168" text-anchor="middle" class="svg-txt-sm" id="bmi-svg-sub">Corpulence normale (zone cible OMS)</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- EXERCICE 4 -->
+    <article class="tp-exercise" id="tp-ex4" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="indigo">Exercice 4</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Boucle <code class="inline-code">for</code> et <code class="inline-code">range()</code> : Planning de soins antibiotiques</h3>
+        </div>
+        <span class="chip" id="chip-ex4" data-status="info">À tester</span>
+      </div>
+      <p>1) Comparez <code class="inline-code">range(5)</code>, <code class="inline-code">range(2, 8)</code> et <code class="inline-code">range(2, 8, 2)</code>. 2) Écrivez une boucle <code class="inline-code">for</code> affichant les heures de prise d'un antibiotique toutes les 4 heures de <strong>8h à 20h inclus</strong> (<code class="inline-code">8h00, 12h00, 16h00, 20h00</code>).</p>
+      <div class="py-lab">
+        <div class="py-lab-bar">
+          <span class="py-lab-title">TP02 · Exercice 4</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="loadExSolution(4)">Corrigé type</button>
+            <button type="button" class="btn btn-primary" onclick="runEx4()">Exécuter</button>
+          </div>
+        </div>
+        <textarea class="py-editor" id="code-ex4" aria-label="Code Python exercice 4">print("1. Vérification des range() :")
+for x in range(2, 8, 2):
+    print(x)
+
+print("2. Planning antibiotique (8h à 20h inclus) :")
+for heure in range(8, 21, 4):
+    print(f"Prise antibiotique à {heure}h00")</textarea>
+        <div class="py-console" id="out-ex4"><span class="py-console-label">Console</span>Cliquez sur « Exécuter » pour générer les horaires de prise.</div>
+      </div>
+    </article>
+
+    <!-- EXERCICE 5 -->
+    <article class="tp-exercise" id="tp-ex5" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="amber">Exercice 5</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Boucle <code class="inline-code">while</code> : Devine le résultat &amp; Détection de boucle infinie</h3>
+        </div>
+        <span class="chip" id="chip-ex5" data-status="info">À tester</span>
+      </div>
+      <p>Comparez le <strong>Cas 1</strong> (<code class="inline-code">while n &lt; 5:</code>) et le <strong>Cas 2</strong> (<code class="inline-code">while (n &lt; 10) or (n &lt; 5):</code>), puis testez l'oubli de <code class="inline-code">n += 1</code> pour observer le mécanisme réel d'une boucle infinie (interrompue comme avec le bouton Stop de Colab).</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="runEx5('cas1')">Exécuter Cas 1</button>
+        <button type="button" class="btn btn-indigo" onclick="runEx5('cas2')">Exécuter Cas 2</button>
+        <button type="button" class="btn btn-danger" onclick="runEx5('infini')">Simuler oubli de n += 1 (Boucle infinie)</button>
+      </div>
+      <div class="py-lab">
+        <div class="py-lab-bar">
+          <span class="py-lab-title" id="ex5-title">TP02 · Exercice 5</span>
+          <button type="button" class="btn btn-secondary" onclick="runEx5Custom()">Exécuter le code édité</button>
+        </div>
+        <textarea class="py-editor" id="code-ex5" aria-label="Code Python exercice 5" style="min-height: 120px;">n = 1
+while n < 5:
+    print(n)
+    n += 1</textarea>
+        <div class="py-console" id="out-ex5"><span class="py-console-label">Console</span>Choisissez un cas ci-dessus ou modifiez le code.</div>
+      </div>
+    </article>
+
+    <!-- EXERCICE 6 -->
+    <article class="tp-exercise" id="tp-ex6" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="emerald">Exercice 6</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Suivi d'une cohorte de 5 patients (<code class="inline-code">for</code> + <code class="inline-code">if</code>)</h3>
+        </div>
+        <span class="chip" id="chip-ex6" data-status="info">À tester</span>
+      </div>
+      <p>Saisissez les températures de <strong>5 patients successifs</strong> dans une boucle <code class="inline-code">for</code> : le script doit compter les patients fébriles (<code class="inline-code">temp &gt;= 38.0</code>) et calculer la température moyenne de la cohorte.</p>
+      <div class="two-col">
+        <div class="py-lab">
+          <div class="py-lab-bar">
+            <span class="py-lab-title">TP02 · Exercice 6</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="loadExSolution(6)">Corrigé type</button>
+              <button type="button" class="btn btn-emerald" onclick="runEx6()">Exécuter la cohorte</button>
+            </div>
+          </div>
+          <textarea class="py-editor" id="code-ex6" aria-label="Code Python exercice 6" style="min-height: 195px;">somme = 0
+fievre = 0
+for i in range(1, 6):
+    temp = float(input(f"Température patient {i} (°C) : "))
+    somme += temp
+    if temp >= 38.0:
+        fievre += 1
+moyenne = somme / 5
+print(f"Patients avec fièvre (>= 38.0 °C) : {fievre}")
+print(f"Température moyenne : {moyenne:.2f} °C")</textarea>
+          <div class="py-io-bar">
+            <label for="in-ex6">5 températures patients (séparées par des virgules)</label>
+            <input type="text" id="in-ex6" value="37.2, 38.6, 39.1, 36.9, 38.0">
+          </div>
+          <div class="py-console" id="out-ex6"><span class="py-console-label">Console</span>Cliquez sur « Exécuter la cohorte » pour analyser les 5 patients.</div>
+        </div>
+
+        <div class="clinical-svg-box">
+          <svg viewBox="0 0 380 230" aria-hidden="true" id="svg-cohort">
+            <rect x="2" y="2" width="376" height="226" rx="10" class="svg-bg svg-stroke-outline"/>
+            <text x="190" y="24" text-anchor="middle" class="svg-txt">Relevé thermique de la cohorte (Seuil fièvre : 38.0 °C)</text>
+            <g id="cohort-bars-layer"></g>
+          </svg>
+          <div class="metric-strip">
+            <div class="metric-box" data-tone="alert">
+              <span class="m-lbl">Patients fébriles</span>
+              <div class="m-val" id="cohort-feb-val">3 / 5</div>
+            </div>
+            <div class="metric-box" data-tone="ok">
+              <span class="m-lbl">Moyenne cohorte</span>
+              <div class="m-val" id="cohort-avg-val">37.96 °C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- EXERCICE 7 -->
+    <article class="tp-exercise" id="tp-ex7" data-done="false">
+      <div class="tp-header">
+        <div>
+          <span class="kicker" data-tone="coral">Exercice 7</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Validation de saisie &amp; Élimination d'un médicament (<code class="inline-code">while</code>)</h3>
+        </div>
+        <span class="chip" id="chip-ex7" data-status="info">À tester</span>
+      </div>
+      <p><strong>Partie A :</strong> Tant que la note est <code class="inline-code">&lt; 0</code> ou <code class="inline-code">&gt; 20</code>, afficher <code class="inline-code">"Note invalide"</code> et redemander. <strong>Partie B :</strong> Dose initiale de <strong>500 mg</strong>, l'organisme élimine <strong>20 %</strong> par heure (<code class="inline-code">dose = dose * 0.8</code>). Au bout de combien d'heures la dose devient-elle strictement inférieure à <strong>50 mg</strong> ?</p>
+
+      <div class="two-col">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="py-lab">
+            <div class="py-lab-bar">
+              <span class="py-lab-title">Partie A · Validation note / 20</span>
+              <button type="button" class="btn btn-primary" onclick="runEx7A()">Exécuter Partie A</button>
+            </div>
+            <textarea class="py-editor" id="code-ex7a" aria-label="Code Python exercice 7A" style="min-height: 120px;">note = float(input("Entrez une note sur 20 : "))
+while note < 0 or note > 20:
+    print("Note invalide")
+    note = float(input("Entrez une note sur 20 : "))
+print(f"Note validée : {note}/20")</textarea>
+            <div class="py-io-bar">
+              <label for="in-ex7a">Essais successifs (ex. -4, 24, 15.5)</label>
+              <input type="text" id="in-ex7a" value="-4, 24, 15.5">
+            </div>
+            <div class="py-console" id="out-ex7a"><span class="py-console-label">Console A</span>Prêt…</div>
+          </div>
+
+          <div class="py-lab">
+            <div class="py-lab-bar">
+              <span class="py-lab-title">Partie B · Pharmacocinétique (Seuil &lt; 50 mg)</span>
+              <button type="button" class="btn btn-emerald" onclick="runEx7B()">Exécuter Partie B</button>
+            </div>
+            <textarea class="py-editor" id="code-ex7b" aria-label="Code Python exercice 7B" style="min-height: 145px;">dose = 500.0
+heures = 0
+while dose >= 50:
+    dose = dose * 0.8
+    heures += 1
+    print(f"Heure {heures} : {dose:.2f} mg restants")
+print(f"Seuil < 50 mg atteint au bout de {heures} heures")</textarea>
+            <div class="py-console" id="out-ex7b"><span class="py-console-label">Console B</span>Prêt…</div>
+          </div>
+        </div>
+
+        <div class="clinical-svg-box">
+          <svg viewBox="0 0 400 310" aria-hidden="true" id="svg-pk-decay">
+            <rect x="2" y="2" width="396" height="306" rx="10" class="svg-bg svg-stroke-outline"/>
+            <text x="200" y="24" text-anchor="middle" class="svg-txt">Cinétique d'élimination : 500 mg (20 % éliminés / h)</text>
+            <g id="pk-chart-layer"></g>
+          </svg>
+          <span class="svg-caption">Courbe générée par la boucle <code class="inline-code">while dose &gt;= 50</code> : à t = 10 h il reste 53,69 mg, à t = 11 h on passe à 42,95 mg (&lt; 50 mg).</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 5 : CONSOLE PYTHON LIBRE -->
+  <section class="lesson-section" id="sec-sandbox" aria-labelledby="title-sandbox">
+    <div class="section-header">
+      <span class="kicker" data-tone="indigo">Bac à sable Python · Style Google Colab</span>
+      <h2 class="section-title" id="title-sandbox">Éditeur &amp; Interpréteur Python Libre</h2>
+      <p class="lede">Expérimentez librement vos propres scripts médicaux avec <code class="inline-code">if/elif/else</code>, <code class="inline-code">for/range()</code> et <code class="inline-code">while</code>, puis exportez votre travail en fichier texte.</p>
+    </div>
+
+    <div class="py-lab">
+      <div class="py-lab-bar">
+        <span class="py-lab-title">Colab Local · Python Paramédical</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="loadSandboxExample('tension')">Exemple Tension</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSandboxExample('tubes')">Exemple 6 Tubes</button>
+          <button type="button" class="btn btn-primary" onclick="runSandbox()">Exécuter le script</button>
+          <button type="button" class="btn btn-emerald" onclick="exportStudentWork()">Exporter (.txt)</button>
+        </div>
+      </div>
+      <textarea class="py-editor" id="code-sandbox" aria-label="Éditeur Python libre" style="min-height: 190px;"># Exemple : Triage de la tension artérielle systolique (mmHg)
+tas = float(input("Tension systolique (mmHg) : "))
+if tas < 90:
+    print("Alerte : Hypotension")
+elif tas <= 139:
+    print("Tension normale")
+else:
+    print("Hypertension à surveiller")</textarea>
+      <div class="py-io-bar">
+        <label for="in-sandbox">Entrées simulées pour input() (une par ligne ou séparées par des virgules)</label>
+        <input type="text" id="in-sandbox" value="125">
+      </div>
+      <div class="py-console" id="out-sandbox"><span class="py-console-label">Console Colab</span>Cliquez sur « Exécuter le script » pour lancer votre programme Python.</div>
+    </div>
+  </section>
+
+  <footer class="academic-footer">
+    <strong>Source académique :</strong> Institut National de Formation Supérieure Paramédicale (INFSP) · Filière Soins · Annexe formation paramédicale d'El-Oued — <em>Cours 02 &amp; TP 02 : Structures conditionnelles et itératives (Boucles)</em>, Enseignante : Zouhira Ghenaim (ISP &amp; LSP, 1ère année Semestre 1).
+    <span>Dépôt de référence : github.com/zouhiraghenaim/python-paramedical-INFSP/tree/main/Chapitre_02</span>
+  </footer>
+
+</main>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== STATE & PERSISTENCE ====================
+const TOTAL_ACTIVITIES = 10; // 3 quiz + 7 TP exercises
+let appState = {
+  quiz: {},
+  tpDone: {},
+  sandboxCode: ``,
+  sandboxInput: `125`
+};
+
+async function initApp() {
+  try {
+    const saved = await window.notebookAppApi.getAppState();
+    if (saved && typeof saved === 'object') {
+      appState.quiz = saved.quiz || {};
+      appState.tpDone = saved.tpDone || {};
+      if (saved.sandboxCode) {
+        const sb = document.getElementById('code-sandbox');
+        if (sb) sb.value = saved.sandboxCode;
+      }
+      if (saved.sandboxInput) {
+        const si = document.getElementById('in-sandbox');
+        if (si) si.value = saved.sandboxInput;
+      }
+    }
+  } catch (e) {
+    // fallback if shim unavailable
+  }
+
+  restoreQuizUI();
+  restoreTPUI();
+  updateProgressUI();
+  updateRangeExplorer();
+  renderCohortChart([37.2, 38.6, 39.1, 36.9, 38.0]);
+  renderPKChart();
+  runGlycemiePython();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+async function persistState() {
+  try {
+    const sb = document.getElementById('code-sandbox');
+    const si = document.getElementById('in-sandbox');
+    if (sb) appState.sandboxCode = sb.value;
+    if (si) appState.sandboxInput = si.value;
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // ignore
+  }
+}
+
+function updateProgressUI() {
+  let doneCount = 0;
+  ['q1', 'q2', 'q3'].forEach((k) => { if (appState.quiz[k] === true) doneCount++; });
+  for (let i = 1; i <= 7; i++) {
+    if (appState.tpDone['ex' + i]) doneCount++;
+  }
+  const pct = Math.round((doneCount / TOTAL_ACTIVITIES) * 100);
+  const fill = document.getElementById('progress-fill');
+  const summary = document.getElementById('progress-summary');
+  const badge = document.getElementById('progress-badge');
+  const aria = document.getElementById('progress-bar-aria');
+
+  if (fill) fill.style.width = pct + '%';
+  if (aria) aria.setAttribute('aria-valuenow', String(pct));
+  if (summary) summary.textContent = `${doneCount} / ${TOTAL_ACTIVITIES} activités validées (${pct}%)`;
+  if (badge) {
+    if (doneCount === 0) {
+      badge.textContent = `Démarrage`;
+      badge.setAttribute('data-status', 'info');
+    } else if (doneCount < TOTAL_ACTIVITIES) {
+      badge.textContent = `En cours · ${pct}%`;
+      badge.setAttribute('data-status', 'indigo');
+    } else {
+      badge.textContent = `Séance maîtrisée (100%)`;
+      badge.setAttribute('data-status', 'ok');
+    }
+  }
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Cliquer encore pour confirmer`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `Réinitialiser le suivi`;
+  appState.quiz = {};
+  appState.tpDone = {};
+  document.querySelectorAll('.quiz-opt').forEach((el) => {
+    el.classList.remove('is-correct', 'is-wrong');
+  });
+  document.querySelectorAll('.feedback-note').forEach((el) => {
+    el.classList.remove('is-visible', 'ok', 'err');
+    el.textContent = ``;
+  });
+  for (let i = 1; i <= 7; i++) {
+    const card = document.getElementById('tp-ex' + i);
+    const chip = document.getElementById('chip-ex' + i);
+    if (card) card.setAttribute('data-done', 'false');
+    if (chip) {
+      chip.textContent = `À tester`;
+      chip.setAttribute('data-status', 'info');
+    }
+  }
+  updateProgressUI();
+  persistState();
+}
+
+// ==================== QUIZ RAPPEL COURS 01 ====================
+const QUIZ_DATA = {
+  q1: {
+    correct: 1,
+    okMsg: `Exact ! input() renvoie toujours du texte (str). float() convertit la saisie en nombre décimal pour autoriser les comparaisons numériques.`,
+    errMsg: `Attention : sans float(), input() renvoie une chaîne de caractères (ex: "38.5"), ce qui provoque une erreur lors d'une comparaison mathématique.`
+  },
+  q2: {
+    correct: 0,
+    okMsg: `Exact ! 22.4 >= 18.5 est True ET 22.4 < 25 est True. L'opérateur and renvoie donc True.`,
+    errMsg: `Vérifiez : 22.4 est bien compris entre 18.5 inclus et 25 exclu, les deux conditions sont vraies.`
+  },
+  q3: {
+    correct: 1,
+    okMsg: `Exact ! Une valeur aberrante est SOIT < 30 SOIT > 45. Aucun nombre ne peut être à la fois < 30 et > 45 (and serait toujours faux).`,
+    errMsg: `Attention : avec and, un nombre devrait être simultanément inférieur à 30 ET supérieur à 45, ce qui est impossible ! Il faut or.`
+  }
+};
+
+function answerQuiz(qid, idx, btnEl) {
+  const q = QUIZ_DATA[qid];
+  if (!q) return;
+  const parent = btnEl ? btnEl.closest('.quiz-options') : null;
+  if (parent) {
+    parent.querySelectorAll('.quiz-opt').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+  }
+  const fb = document.getElementById('fb-' + qid);
+  const isOk = idx === q.correct;
+  if (btnEl) btnEl.classList.add(isOk ? 'is-correct' : 'is-wrong');
+  if (fb) {
+    fb.className = `feedback-note is-visible ${isOk ? 'ok' : 'err'}`;
+    fb.textContent = isOk ? q.okMsg : q.errMsg;
+  }
+  appState.quiz[qid] = isOk;
+  updateProgressUI();
+  persistState();
+}
+
+function restoreQuizUI() {
+  Object.keys(appState.quiz).forEach((qid) => {
+    if (appState.quiz[qid] === true && QUIZ_DATA[qid]) {
+      const fb = document.getElementById('fb-' + qid);
+      if (fb) {
+        fb.className = `feedback-note is-visible ok`;
+        fb.textContent = QUIZ_DATA[qid].okMsg;
+      }
+    }
+  });
+}
+
+function markTPDone(exNum) {
+  appState.tpDone['ex' + exNum] = true;
+  const card = document.getElementById('tp-ex' + exNum);
+  const chip = document.getElementById('chip-ex' + exNum);
+  if (card) card.setAttribute('data-done', 'true');
+  if (chip) {
+    chip.textContent = `Exécuté`;
+    chip.setAttribute('data-status', 'ok');
+  }
+  updateProgressUI();
+  persistState();
+}
+
+function restoreTPUI() {
+  for (let i = 1; i <= 7; i++) {
+    if (appState.tpDone['ex' + i]) {
+      const card = document.getElementById('tp-ex' + i);
+      const chip = document.getElementById('chip-ex' + i);
+      if (card) card.setAttribute('data-done', 'true');
+      if (chip) {
+        chip.textContent = `Exécuté`;
+        chip.setAttribute('data-status', 'ok');
+      }
+    }
+  }
+}
+
+// ==================== MINI-INTERPRETEUR PYTHON PEDAGOGIQUE ====================
+function stripInlineComment(line) {
+  let inSingle = false;
+  let inDouble = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === `'` && !inDouble && line[i - 1] !== `\\`) inSingle = !inSingle;
+    else if (ch === `"` && !inSingle && line[i - 1] !== `\\`) inDouble = !inDouble;
+    else if (ch === `#` && !inSingle && !inDouble) {
+      return line.slice(0, i);
+    }
+  }
+  return line;
+}
+
+function splitTopLevel(str, sep) {
+  const parts = [];
+  let cur = ``;
+  let depth = 0;
+  let inSingle = false;
+  let inDouble = false;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === `'` && !inDouble && str[i - 1] !== `\\`) inSingle = !inSingle;
+    else if (ch === `"` && !inSingle && str[i - 1] !== `\\`) inDouble = !inDouble;
+    else if (!inSingle && !inDouble) {
+      if (ch === `(` || ch === `[`) depth++;
+      else if (ch === `)` || ch === `]`) depth--;
+      else if (depth === 0 && str.slice(i, i + sep.length) === sep) {
+        parts.push(cur);
+        cur = ``;
+        i += sep.length - 1;
+        continue;
+      }
+    }
+    cur += ch;
+  }
+  parts.push(cur);
+  return parts;
+}
+
+function tokenizeExpr(expr) {
+  const tokens = [];
+  let i = 0;
+  while (i < expr.length) {
+    const ch = expr[i];
+    if (/\s/.test(ch)) { i++; continue; }
+
+    // f-string
+    if ((ch === `f` || ch === `F`) && (expr[i + 1] === `"` || expr[i + 1] === `'`)) {
+      const quote = expr[i + 1];
+      let j = i + 2;
+      let val = ``;
+      while (j < expr.length && expr[j] !== quote) {
+        if (expr[j] === `\\` && j + 1 < expr.length) {
+          val += expr[j + 1];
+          j += 2;
+        } else {
+          val += expr[j];
+          j++;
+        }
+      }
+      tokens.push({ type: `FSTR`, value: val });
+      i = j + 1;
+      continue;
+    }
+
+    // String literal
+    if (ch === `"` || ch === `'`) {
+      const quote = ch;
+      let j = i + 1;
+      let val = ``;
+      while (j < expr.length && expr[j] !== quote) {
+        if (expr[j] === `\\` && j + 1 < expr.length) {
+          val += expr[j + 1];
+          j += 2;
+        } else {
+          val += expr[j];
+          j++;
+        }
+      }
+      tokens.push({ type: `STR`, value: val });
+      i = j + 1;
+      continue;
+    }
+
+    // Number
+    if (/[0-9]/.test(ch) || (ch === `.` && /[0-9]/.test(expr[i + 1] || ``))) {
+      let j = i;
+      while (j < expr.length && /[0-9.]/.test(expr[j])) j++;
+      tokens.push({ type: `NUM`, value: parseFloat(expr.slice(i, j)) });
+      i = j;
+      continue;
+    }
+
+    // Two-char operators
+    const two = expr.slice(i, i + 2);
+    if ([`<=`, `>=`, `==`, `!=`, `**`, `//`].includes(two)) {
+      tokens.push({ type: `OP`, value: two });
+      i += 2;
+      continue;
+    }
+
+    // One-char operators & parens
+    if (`+-*/%<>(),`.includes(ch)) {
+      tokens.push({ type: `OP`, value: ch });
+      i++;
+      continue;
+    }
+
+    // Identifiers / keywords
+    if (/[a-zA-Z_À-ÿ]/.test(ch)) {
+      let j = i;
+      while (j < expr.length && /[a-zA-Z0-9_À-ÿ]/.test(expr[j])) j++;
+      const word = expr.slice(i, j);
+      if (word === `True`) tokens.push({ type: `BOOL`, value: true });
+      else if (word === `False`) tokens.push({ type: `BOOL`, value: false });
+      else if ([`and`, `or`, `not`].includes(word)) tokens.push({ type: `OP`, value: word });
+      else tokens.push({ type: `ID`, value: word });
+      i = j;
+      continue;
+    }
+
+    throw new Error(`Caractère inattendu dans l'expression : "${ch}"`);
+  }
+  return tokens;
+}
+
+function evalPythonExpr(exprStr, env, inputState, output) {
+  const tokens = tokenizeExpr(exprStr.trim());
+  let pos = 0;
+
+  function peek() { return tokens[pos] || null; }
+  function consume() { return tokens[pos++]; }
+
+  function parseOr() {
+    let left = parseAnd();
+    while (peek() && peek().type === `OP` && peek().value === `or`) {
+      consume();
+      const right = parseAnd();
+      left = Boolean(left) || Boolean(right);
+    }
+    return left;
+  }
+
+  function parseAnd() {
+    let left = parseNot();
+    while (peek() && peek().type === `OP` && peek().value === `and`) {
+      consume();
+      const right = parseNot();
+      left = Boolean(left) && Boolean(right);
+    }
+    return left;
+  }
+
+  function parseNot() {
+    if (peek() && peek().type === `OP` && peek().value === `not`) {
+      consume();
+      return !Boolean(parseNot());
+    }
+    return parseComparison();
+  }
+
+  function parseComparison() {
+    let left = parseAddSub();
+    const cmpOps = [`<`, `<=`, `>`, `>=`, `==`, `!=`];
+    if (!peek() || peek().type !== `OP` || !cmpOps.includes(peek().value)) {
+      return left;
+    }
+    let result = true;
+    let prev = left;
+    while (peek() && peek().type === `OP` && cmpOps.includes(peek().value)) {
+      const op = consume().value;
+      const right = parseAddSub();
+      let ok = false;
+      if (op === `<`) ok = prev < right;
+      else if (op === `<=`) ok = prev <= right;
+      else if (op === `>`) ok = prev > right;
+      else if (op === `>=`) ok = prev >= right;
+      else if (op === `==`) ok = prev === right;
+      else if (op === `!=`) ok = prev !== right;
+      result = result && ok;
+      prev = right;
+    }
+    return result;
+  }
+
+  function parseAddSub() {
+    let left = parseMulDiv();
+    while (peek() && peek().type === `OP` && (peek().value === `+` || peek().value === `-`)) {
+      const op = consume().value;
+      const right = parseMulDiv();
+      left = op === `+` ? left + right : left - right;
+    }
+    return left;
+  }
+
+  function parseMulDiv() {
+    let left = parseUnary();
+    while (peek() && peek().type === `OP` && [`*`, `/`, `//`, `%`].includes(peek().value)) {
+      const op = consume().value;
+      const right = parseUnary();
+      if (op === `*`) left = left * right;
+      else if (op === `/`) {
+        if (right === 0) throw new Error(`ZeroDivisionError : Division par zéro.`);
+        left = left / right;
+      } else if (op === `//`) {
+        if (right === 0) throw new Error(`ZeroDivisionError : Division par zéro.`);
+        left = Math.floor(left / right);
+      } else if (op === `%`) left = left % right;
+    }
+    return left;
+  }
+
+  function parseUnary() {
+    if (peek() && peek().type === `OP` && (peek().value === `-` || peek().value === `+`)) {
+      const op = consume().value;
+      const val = parseUnary();
+      return op === `-` ? -val : +val;
+    }
+    return parsePower();
+  }
+
+  function parsePower() {
+    let base = parsePrimary();
+    if (peek() && peek().type === `OP` && peek().value === `**`) {
+      consume();
+      const exp = parseUnary();
+      return Math.pow(base, exp);
+    }
+    return base;
+  }
+
+  function parsePrimary() {
+    const tk = peek();
+    if (!tk) throw new Error(`SyntaxError : Expression incomplète.`);
+
+    if (tk.type === `NUM` || tk.type === `STR` || tk.type === `BOOL`) {
+      consume();
+      return tk.value;
+    }
+
+    if (tk.type === `FSTR`) {
+      consume();
+      return evalFString(tk.value, env, inputState, output);
+    }
+
+    if (tk.type === `OP` && tk.value === `(`) {
+      consume();
+      const val = parseOr();
+      if (!peek() || peek().value !== `)`) throw new Error(`SyntaxError : Parenthèse fermante ')' manquante.`);
+      consume();
+      return val;
+    }
+
+    if (tk.type === `ID`) {
+      consume();
+      const name = tk.value;
+      if (peek() && peek().type === `OP` && peek().value === `(`) {
+        consume();
+        const args = [];
+        if (peek() && peek().value !== `)`) {
+          args.push(parseOr());
+          while (peek() && peek().type === `OP` && peek().value === `,`) {
+            consume();
+            args.push(parseOr());
+          }
+        }
+        if (!peek() || peek().value !== `)`) throw new Error(`SyntaxError : ')' attendue après appel à ${name}().`);
+        consume();
+
+        if (name === `input`) {
+          const promptTxt = args.length > 0 ? String(args[0]) : ``;
+          if (inputState.idx >= inputState.queue.length) {
+            throw new Error(`EOFError : Plus d'entrée disponible pour input("${promptTxt}"). Ajoutez des valeurs dans le champ d'entrée.`);
+          }
+          const rawVal = inputState.queue[inputState.idx++];
+          output.push(`${promptTxt}${rawVal}`);
+          return String(rawVal);
+        }
+        if (name === `float`) {
+          const v = Number(args[0]);
+          if (Number.isNaN(v)) throw new Error(`ValueError : Impossible de convertir "${args[0]}" en float.`);
+          return v;
+        }
+        if (name === `int`) {
+          const v = parseInt(args[0], 10);
+          if (Number.isNaN(v)) throw new Error(`ValueError : Impossible de convertir "${args[0]}" en int.`);
+          return v;
+        }
+        if (name === `str`) return String(args[0]);
+        if (name === `round`) return args.length > 1 ? Number(args[0].toFixed(args[1])) : Math.round(args[0]);
+        if (name === `abs`) return Math.abs(args[0]);
+        if (name === `min`) return Math.min(...args);
+        if (name === `max`) return Math.max(...args);
+        if (name === `range`) return buildRangeArray(args);
+        throw new Error(`NameError : Fonction "${name}" non reconnue dans ce bac à sable.`);
+      }
+
+      if (Object.prototype.hasOwnProperty.call(env, name)) {
+        return env[name];
+      }
+      throw new Error(`NameError : La variable "${name}" n'est pas définie.`);
+    }
+
+    throw new Error(`SyntaxError : Élément inattendu "${tk.value}".`);
+  }
+
+  return parseOr();
+}
+
+function evalFString(template, env, inputState, output) {
+  let res = ``;
+  let i = 0;
+  while (i < template.length) {
+    if (template[i] === `{`) {
+      const end = template.indexOf(`}`, i + 1);
+      if (end === -1) throw new Error(`SyntaxError : '}' manquant dans la f-string.`);
+      const inner = template.slice(i + 1, end);
+      const colonIdx = inner.indexOf(`:`);
+      let exprPart = inner;
+      let fmtPart = ``;
+      if (colonIdx !== -1) {
+        exprPart = inner.slice(0, colonIdx);
+        fmtPart = inner.slice(colonIdx + 1);
+      }
+      let val = evalPythonExpr(exprPart, env, inputState, output);
+      if (fmtPart) {
+        const match = fmtPart.match(/^\.(\d+)f$/);
+        if (match && typeof val === `number`) {
+          val = val.toFixed(parseInt(match[1], 10));
+        }
+      }
+      res += String(val);
+      i = end + 1;
+    } else {
+      res += template[i];
+      i++;
+    }
+  }
+  return res;
+}
+
+function buildRangeArray(args) {
+  let start = 0;
+  let stop = 0;
+  let step = 1;
+  if (args.length === 1) {
+    stop = Number(args[0]);
+  } else if (args.length === 2) {
+    start = Number(args[0]);
+    stop = Number(args[1]);
+  } else if (args.length === 3) {
+    start = Number(args[0]);
+    stop = Number(args[1]);
+    step = Number(args[2]);
+  } else {
+    throw new Error(`TypeError : range() attend 1 à 3 arguments.`);
+  }
+  if (step === 0) throw new Error(`ValueError : Le pas de range() ne peut pas être 0.`);
+  const arr = [];
+  if (step > 0) {
+    for (let v = start; v < stop; v += step) arr.push(v);
+  } else {
+    for (let v = start; v > stop; v += step) arr.push(v);
+  }
+  return arr;
+}
+
+function runPythonCode(codeStr, rawInputsList) {
+  const rawLines = codeStr.replace(/\r/g, ``).split(`\n`);
+  const parsedLines = [];
+  for (let i = 0; i < rawLines.length; i++) {
+    const noComment = stripInlineComment(rawLines[i]).replace(/\t/g, `    `);
+    if (noComment.trim() === ``) continue;
+    const indent = noComment.length - noComment.trimStart().length;
+    parsedLines.push({ lineNo: i + 1, indent: indent, text: noComment.trim() });
+  }
+
+  const env = {};
+  const output = [];
+  const inputState = { queue: rawInputsList || [], idx: 0 };
+  const state = { steps: 0, maxSteps: 250, infiniteLoop: false };
+
+  function execBlock(startIdx, expectedIndent) {
+    let idx = startIdx;
+    while (idx < parsedLines.length) {
+      if (state.infiniteLoop) break;
+      const ln = parsedLines[idx];
+      if (ln.indent < expectedIndent) break;
+      if (ln.indent > expectedIndent) {
+        throw new Error(`IndentationError (ligne ${ln.lineNo}) : Indentation inattendue (${ln.indent} espaces au lieu de ${expectedIndent}).`);
+      }
+
+      state.steps++;
+      if (state.steps > state.maxSteps) {
+        state.infiniteLoop = true;
+        output.push(`[Colab Stop] Boucle infinie détectée (> ${state.maxSteps} itérations) : exécution interrompue.`);
+        break;
+      }
+
+      const txt = ln.text;
+
+      // if / elif / else chain
+      if (txt.startsWith(`if `) || txt.startsWith(`if(`)) {
+        if (!txt.endsWith(`:`)) throw new Error(`SyntaxError (ligne ${ln.lineNo}) : Deux-points ':' manquant après if.`);
+        const branches = [];
+        const cond0 = txt.slice(2, -1).trim();
+        let scan = idx + 1;
+        if (scan >= parsedLines.length || parsedLines[scan].indent <= expectedIndent) {
+          throw new Error(`IndentationError (ligne ${ln.lineNo}) : Bloc indenté attendu après ':'.`);
+        }
+        const blockIndent = parsedLines[scan].indent;
+        const bodyStart = scan;
+        while (scan < parsedLines.length && parsedLines[scan].indent >= blockIndent) scan++;
+        branches.push({ cond: cond0, start: bodyStart, end: scan, indent: blockIndent });
+
+        while (scan < parsedLines.length && parsedLines[scan].indent === expectedIndent &&
+          (parsedLines[scan].text.startsWith(`elif `) || parsedLines[scan].text.startsWith(`else`))) {
+          const bLn = parsedLines[scan];
+          if (!bLn.text.endsWith(`:`)) throw new Error(`SyntaxError (ligne ${bLn.lineNo}) : Deux-points ':' manquant.`);
+          const isElse = bLn.text.startsWith(`else`);
+          const bCond = isElse ? null : bLn.text.slice(4, -1).trim();
+          let bScan = scan + 1;
+          if (bScan >= parsedLines.length || parsedLines[bScan].indent <= expectedIndent) {
+            throw new Error(`IndentationError (ligne ${bLn.lineNo}) : Bloc indenté attendu après ':'.`);
+          }
+          const bIndent = parsedLines[bScan].indent;
+          const bStart = bScan;
+          while (bScan < parsedLines.length && parsedLines[bScan].indent >= bIndent) bScan++;
+          branches.push({ cond: bCond, start: bStart, end: bScan, indent: bIndent });
+          scan = bScan;
+          if (isElse) break;
+        }
+
+        for (let b = 0; b < branches.length; b++) {
+          const br = branches[b];
+          if (br.cond === null || Boolean(evalPythonExpr(br.cond, env, inputState, output))) {
+            execSubSlice(br.start, br.end, br.indent);
+            break;
+          }
+        }
+        idx = scan;
+        continue;
+      }
+
+      // for loop
+      if (txt.startsWith(`for `)) {
+        if (!txt.endsWith(`:`)) throw new Error(`SyntaxError (ligne ${ln.lineNo}) : Deux-points ':' manquant après for.`);
+        const m = txt.slice(0, -1).match(/^for\s+([a-zA-Z_À-ÿ][a-zA-Z0-9_À-ÿ]*)\s+in\s+(.+)$/);
+        if (!m) throw new Error(`SyntaxError (ligne ${ln.lineNo}) : Syntaxe for invalide.`);
+        const varName = m[1];
+        const iterVal = evalPythonExpr(m[2], env, inputState, output);
+        if (!Array.isArray(iterVal)) throw new Error(`TypeError (ligne ${ln.lineNo}) : Utilisez range(...) après 'in'.`);
+        let scan = idx + 1;
+        if (scan >= parsedLines.length || parsedLines[scan].indent <= expectedIndent) {
+          throw new Error(`IndentationError (ligne ${ln.lineNo}) : Bloc indenté attendu dans la boucle for.`);
+        }
+        const bIndent = parsedLines[scan].indent;
+        const bStart = scan;
+        while (scan < parsedLines.length && parsedLines[scan].indent >= bIndent) scan++;
+        for (let k = 0; k < iterVal.length; k++) {
+          if (state.infiniteLoop) break;
+          env[varName] = iterVal[k];
+          execSubSlice(bStart, scan, bIndent);
+        }
+        idx = scan;
+        continue;
+      }
+
+      // while loop
+      if (txt.startsWith(`while `)) {
+        if (!txt.endsWith(`:`)) throw new Error(`SyntaxError (ligne ${ln.lineNo}) : Deux-points ':' manquant après while.`);
+        const condExpr = txt.slice(5, -1).trim();
+        let scan = idx + 1;
+        if (scan >= parsedLines.length || parsedLines[scan].indent <= expectedIndent) {
+          throw new Error(`IndentationError (ligne ${ln.lineNo}) : Bloc indenté attendu dans la boucle while.`);
+        }
+        const bIndent = parsedLines[scan].indent;
+        const bStart = scan;
+        while (scan < parsedLines.length && parsedLines[scan].indent >= bIndent) scan++;
+        while (Boolean(evalPythonExpr(condExpr, env, inputState, output))) {
+          state.steps++;
+          if (state.steps > state.maxSteps) {
+            state.infiniteLoop = true;
+            output.push(`[Colab Stop] Boucle infinie détectée (> ${state.maxSteps} itérations) : exécution interrompue.`);
+            break;
+          }
+          execSubSlice(bStart, scan, bIndent);
+          if (state.infiniteLoop) break;
+        }
+        idx = scan;
+        continue;
+      }
+
+      if (txt.startsWith(`elif `) || txt.startsWith(`else:`)) {
+        throw new Error(`SyntaxError (ligne ${ln.lineNo}) : '${txt.split(' ')[0]}' sans 'if' correspondant.`);
+      }
+
+      // print(...)
+      if (txt.startsWith(`print(`) && txt.endsWith(`)`)) {
+        const inner = txt.slice(6, -1).trim();
+        if (inner === ``) {
+          output.push(``);
+        } else {
+          const args = splitTopLevel(inner, `,`);
+          const vals = args.map((a) => {
+            const v = evalPythonExpr(a, env, inputState, output);
+            if (typeof v === `boolean`) return v ? `True` : `False`;
+            return String(v);
+          });
+          output.push(vals.join(` `));
+        }
+        idx++;
+        continue;
+      }
+
+      // Augmented assignment
+      const augMatch = txt.match(/^([a-zA-Z_À-ÿ][a-zA-Z0-9_À-ÿ]*)\s*(\+=|-=|\*=|\/=)\s*(.+)$/);
+      if (augMatch) {
+        const vName = augMatch[1];
+        const op = augMatch[2];
+        const rhs = evalPythonExpr(augMatch[3], env, inputState, output);
+        if (!Object.prototype.hasOwnProperty.call(env, vName)) {
+          throw new Error(`NameError (ligne ${ln.lineNo}) : Variable "${vName}" non initialisée avant ${op}.`);
+        }
+        if (op === `+=`) env[vName] += rhs;
+        else if (op === `-=`) env[vName] -= rhs;
+        else if (op === `*=`) env[vName] *= rhs;
+        else if (op === `/=`) env[vName] /= rhs;
+        idx++;
+        continue;
+      }
+
+      // Simple assignment
+      const eqMatch = txt.match(/^([a-zA-Z_À-ÿ][a-zA-Z0-9_À-ÿ]*)\s*=\s*(.+)$/);
+      if (eqMatch) {
+        env[eqMatch[1]] = evalPythonExpr(eqMatch[2], env, inputState, output);
+        idx++;
+        continue;
+      }
+
+      // Standalone expression
+      evalPythonExpr(txt, env, inputState, output);
+      idx++;
+    }
+    return idx;
+  }
+
+  function execSubSlice(start, end, indent) {
+    const saved = parsedLines.slice(start, end);
+    const orig = parsedLines.splice(0, parsedLines.length, ...saved);
+    try {
+      execBlock(0, indent);
+    } finally {
+      parsedLines.splice(0, parsedLines.length, ...orig);
+    }
+  }
+
+  try {
+    if (parsedLines.length > 0 && parsedLines[0].indent !== 0) {
+      throw new Error(`IndentationError (ligne ${parsedLines[0].lineNo}) : La première instruction doit commencer à la colonne 0.`);
+    }
+    execBlock(0, 0);
+    return { ok: true, output: output, env: env, infiniteLoop: state.infiniteLoop };
+  } catch (err) {
+    return { ok: false, error: err.message, output: output, env: env, infiniteLoop: false };
+  }
+}
+
+function renderConsole(consoleId, res) {
+  const el = document.getElementById(consoleId);
+  if (!el) return;
+  const label = `<span class="py-console-label">Sortie Console Python</span>`;
+  if (res.ok) {
+    el.classList.toggle(`is-error`, Boolean(res.infiniteLoop));
+    const lines = res.output.length > 0 ? res.output.join(`\n`) : `(Exécution terminée sans affichage)`;
+    el.innerHTML = label + escapeHtml(lines);
+  } else {
+    el.classList.add(`is-error`);
+    const prefix = res.output.length > 0 ? res.output.join(`\n`) + `\n` : ``;
+    el.innerHTML = label + escapeHtml(prefix + `[Erreur] ` + res.error);
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+}
+
+function parseInputList(raw) {
+  return raw.split(/[\n,;]+/).map((s) => s.trim()).filter((s) => s !== ``);
+}
+
+// ==================== SECTION 1 : REGLES D'OR & GLYCEMIE ====================
+function testGoldenRule(mode) {
+  let code = ``;
+  if (mode === `valid`) {
+    code = `glycemie = 0.65\nif glycemie < 0.70:\n    print("Alerte : Hypoglycémie")`;
+  } else if (mode === `no_colon`) {
+    code = `glycemie = 0.65\nif glycemie < 0.70\n    print("Alerte : Hypoglycémie")`;
+  } else {
+    code = `glycemie = 0.65\nif glycemie < 0.70:\nprint("Alerte : Hypoglycémie")`;
+  }
+  const res = runPythonCode(code, []);
+  renderConsole(`golden-rule-console`, res);
+}
+
+function syncGlycFromSlider(val) {
+  const num = document.getElementById(`glyc-number`);
+  if (num) num.value = val;
+  runGlycemiePython();
+}
+function syncGlycFromNumber(val) {
+  const sl = document.getElementById(`glyc-slider`);
+  if (sl && val !== ``) sl.value = val;
+  runGlycemiePython();
+}
+function setGlycPreset(val) {
+  const sl = document.getElementById(`glyc-slider`);
+  const num = document.getElementById(`glyc-number`);
+  if (sl) sl.value = val;
+  if (num) num.value = val;
+  runGlycemiePython();
+}
+
+function runGlycemiePython() {
+  const num = document.getElementById(`glyc-number`);
+  const gVal = num ? parseFloat(num.value) : 0.95;
+  const safeVal = Number.isNaN(gVal) ? 0.95 : gVal;
+  const code = `glycemie = float(input("Glycémie à jeun (g/L) : "))\nif glycemie < 0.70:\n    print("Alerte : Hypoglycémie")\nelif glycemie <= 1.10:\n    print("Glycémie normale")\nelif glycemie < 1.26:\n    print("Hyperglycémie modérée (à surveiller)")\nelse:\n    print("Seuil diabétique atteint (≥ 1.26 g/L)")`;
+  const res = runPythonCode(code, [String(safeVal)]);
+  renderConsole(`glyc-console`, res);
+
+  // Update SVG pointer & trace highlights
+  for (let i = 1; i <= 9; i++) {
+    const ln = document.getElementById(`gl-line-` + i);
+    if (ln) ln.classList.remove(`is-active`, `is-alert`);
+  }
+  const ln1 = document.getElementById(`gl-line-1`);
+  if (ln1) ln1.classList.add(`is-active`);
+
+  let xPos = 162;
+  let explain = ``;
+  let cardStatus = `ok`;
+  if (safeVal < 0.70) {
+    xPos = 65;
+    cardStatus = `alert`;
+    document.getElementById(`gl-line-2`)?.classList.add(`is-alert`);
+    document.getElementById(`gl-line-3`)?.classList.add(`is-alert`);
+    explain = `Branche activée : if glycemie < 0.70 → Python exécute l'alerte et ignore les elif suivants.`;
+  } else if (safeVal <= 1.10) {
+    xPos = 162;
+    cardStatus = `ok`;
+    document.getElementById(`gl-line-4`)?.classList.add(`is-active`);
+    document.getElementById(`gl-line-5`)?.classList.add(`is-active`);
+    explain = `Branche activée : elif glycemie <= 1.10 → < 0.70 était Faux, celle-ci est Vraie.`;
+  } else if (safeVal < 1.26) {
+    xPos = 260;
+    cardStatus = `warn`;
+    document.getElementById(`gl-line-6`)?.classList.add(`is-active`);
+    document.getElementById(`gl-line-7`)?.classList.add(`is-active`);
+    explain = `Branche activée : elif glycemie < 1.26 → Les deux premiers tests étaient Faux.`;
+  } else {
+    xPos = 355;
+    cardStatus = `alert`;
+    document.getElementById(`gl-line-8`)?.classList.add(`is-alert`);
+    document.getElementById(`gl-line-9`)?.classList.add(`is-alert`);
+    explain = `Branche activée : else → Aucune condition précédente n'était vraie (>= 1.26 g/L).`;
+  }
+
+  const ptr = document.getElementById(`glyc-svg-pointer`);
+  const ptrTxt = document.getElementById(`glyc-svg-val`);
+  const expEl = document.getElementById(`glyc-explain`);
+  const card = document.getElementById(`card-glyc-sim`);
+  if (ptr) ptr.setAttribute(`transform`, `translate(${xPos}, 92)`);
+  if (ptrTxt) ptrTxt.textContent = `${safeVal.toFixed(2)} g/L`;
+  if (expEl) expEl.textContent = explain;
+  if (card) card.setAttribute(`data-status`, cardStatus);
+}
+
+// ==================== SECTION 2 : RANGE EXPLORER & CLOCK ====================
+function setRangePreset(a, b, c) {
+  const s = document.getElementById(`rng-start`);
+  const e = document.getElementById(`rng-stop`);
+  const p = document.getElementById(`rng-step`);
+  if (s) s.value = a;
+  if (e) e.value = b;
+  if (p) p.value = c;
+  updateRangeExplorer();
+  runRangePython();
+}
+
+function updateRangeExplorer() {
+  const a = parseInt(document.getElementById(`rng-start`)?.value || `0`, 10);
+  const b = parseInt(document.getElementById(`rng-stop`)?.value || `24`, 10);
+  const c = Math.max(1, parseInt(document.getElementById(`rng-step`)?.value || `6`, 10));
+  const arr = [];
+  for (let v = a; v < b && arr.length < 25; v += c) arr.push(v);
+
+  const pills = document.getElementById(`rng-pills`);
+  const cnt = document.getElementById(`rng-count`);
+  if (cnt) cnt.textContent = String(arr.length);
+  if (pills) {
+    pills.innerHTML = arr.map((v) => `<span class="range-pill">${v}</span>`).join(``);
+  }
+
+  // Update 24h SVG timeline
+  const layer = document.getElementById(`clock-ticks-layer`);
+  if (layer) {
+    let svgHtml = ``;
+    for (let h = 0; h <= 24; h += 4) {
+      const x = 25 + (h / 24) * 330;
+      svgHtml += `<line x1="${x}" y1="98" x2="${x}" y2="112" class="svg-stroke-outline"/>`;
+      svgHtml += `<text x="${x}" y="128" text-anchor="middle" class="svg-txt-sm">${h}h</text>`;
+    }
+    arr.forEach((v) => {
+      if (v >= 0 && v <= 24) {
+        const x = 25 + (v / 24) * 330;
+        svgHtml += `<circle cx="${x}" cy="105" r="7" class="svg-fill-indigo"/>`;
+        svgHtml += `<rect x="${x - 16}" y="58" width="32" height="22" rx="4" class="svg-fill-teal"/>`;
+        svgHtml += `<text x="${x}" y="73" text-anchor="middle" class="svg-txt-white">${v}h00</text>`;
+        svgHtml += `<line x1="${x}" y1="80" x2="${x}" y2="98" class="svg-stroke-teal"/>`;
+      }
+    });
+    layer.innerHTML = svgHtml;
+  }
+}
+
+function runRangePython() {
+  const a = parseInt(document.getElementById(`rng-start`)?.value || `0`, 10);
+  const b = parseInt(document.getElementById(`rng-stop`)?.value || `24`, 10);
+  const c = Math.max(1, parseInt(document.getElementById(`rng-step`)?.value || `6`, 10));
+  const code = `for heure in range(${a}, ${b}, ${c}):\n    print(f"Administration du traitement à {heure}h00")`;
+  const res = runPythonCode(code, []);
+  renderConsole(`rng-console`, res);
+}
+
+function runAccumDemo() {
+  const code = document.getElementById(`code-accum`)?.value || ``;
+  const inputs = parseInputList(document.getElementById(`in-accum`)?.value || ``);
+  const res = runPythonCode(code, inputs);
+  renderConsole(`out-accum`, res);
+}
+
+function runWhileDemo() {
+  const code = document.getElementById(`code-while-demo`)?.value || ``;
+  const inputs = parseInputList(document.getElementById(`in-while-demo`)?.value || ``);
+  const res = runPythonCode(code, inputs);
+  renderConsole(`out-while-demo`, res);
+}
+
+// ==================== SECTION 4 : TP 02 EXERCICES 1 A 7 ====================
+function loadExSolution(num) {
+  if (num === 2) {
+    document.getElementById(`code-ex2`).value = `T = float(input("Température de l'échantillon (°C) : "))\nif T < 0:\n    print("SOLIDE (Congelé)")\nelif T <= 100:\n    print("LIQUIDE")\nelse:\n    print("GAZEUX (Vapeur)")`;
+  } else if (num === 3) {
+    document.getElementById(`code-ex3`).value = `masse = float(input("Masse (kg) : "))\ntaille = float(input("Taille (m) : "))\nIMC = masse / (taille ** 2)\nprint(f"IMC = {IMC:.2f} kg/m²")\nif IMC < 18.5:\n    print("Catégorie OMS : Insuffisance pondérale")\nelif IMC < 25:\n    print("Catégorie OMS : Corpulence normale")\nelif IMC < 30:\n    print("Catégorie OMS : Surpoids")\nelse:\n    print("Catégorie OMS : Obésité")`;
+  } else if (num === 4) {
+    document.getElementById(`code-ex4`).value = `print("1. Vérification des range() :")\nfor x in range(2, 8, 2):\n    print(x)\n\nprint("2. Planning antibiotique (8h à 20h inclus) :")\nfor heure in range(8, 21, 4):\n    print(f"Prise antibiotique à {heure}h00")`;
+  } else if (num === 6) {
+    document.getElementById(`code-ex6`).value = `somme = 0\nfievre = 0\nfor i in range(1, 6):\n    temp = float(input(f"Température patient {i} (°C) : "))\n    somme += temp\n    if temp >= 38.0:\n        fievre += 1\nmoyenne = somme / 5\nprint(f"Patients avec fièvre (>= 38.0 °C) : {fievre}")\nprint(f"Température moyenne : {moyenne:.2f} °C")`;
+  }
+}
+
+function runEx1(which) {
+  const code = document.getElementById(which === `A` ? `code-ex1-a` : `code-ex1-b`)?.value || ``;
+  const res = runPythonCode(code, []);
+  renderConsole(which === `A` ? `out-ex1-a` : `out-ex1-b`, res);
+  if (res.ok) markTPDone(1);
+}
+
+function setEx1BValue(val) {
+  const ed = document.getElementById(`code-ex1-b`);
+  if (ed) {
+    ed.value = `a = 2\nb = ${val}\nif b > 10:\n    b = a * b\na = b\nc = a + b\nprint(a, b, c)`;
+  }
+  runEx1(`B`);
+}
+
+function runEx2() {
+  const code = document.getElementById(`code-ex2`)?.value || ``;
+  const tVal = parseFloat(document.getElementById(`in-ex2`)?.value || `0`);
+  const res = runPythonCode(code, [String(tVal)]);
+  renderConsole(`out-ex2`, res);
+
+  const st = document.getElementById(`ex2-svg-status`);
+  if (st) {
+    if (tVal < 0) st.textContent = `T = ${tVal} °C → SOLIDE (Congelé)`;
+    else if (tVal <= 100) st.textContent = `T = ${tVal} °C → LIQUIDE`;
+    else st.textContent = `T = ${tVal} °C → GAZEUX (Vapeur)`;
+  }
+  if (res.ok) markTPDone(2);
+}
+
+function runEx3() {
+  const code = document.getElementById(`code-ex3`)?.value || ``;
+  const m = parseFloat(document.getElementById(`in-ex3-masse`)?.value || `68`);
+  const t = parseFloat(document.getElementById(`in-ex3-taille`)?.value || `1.72`);
+  const res = runPythonCode(code, [String(m), String(t)]);
+  renderConsole(`out-ex3`, res);
+
+  if (t > 0) {
+    const imc = m / (t * t);
+    const clamped = Math.max(12, Math.min(38, imc));
+    const xPos = 24 + ((clamped - 12) / (38 - 12)) * 332;
+    const mk = document.getElementById(`bmi-svg-marker`);
+    const tx = document.getElementById(`bmi-svg-text`);
+    const catEl = document.getElementById(`bmi-svg-cat`);
+    const subEl = document.getElementById(`bmi-svg-sub`);
+    if (mk) mk.setAttribute(`transform`, `translate(${xPos.toFixed(1)}, 42)`);
+    if (tx) tx.textContent = imc.toFixed(2);
+    let label = `Obésité`;
+    if (imc < 18.5) label = `Insuffisance pondérale`;
+    else if (imc < 25) label = `Corpulence normale (zone cible OMS)`;
+    else if (imc < 30) label = `Surpoids`;
+    if (catEl) catEl.textContent = `IMC calculé : ${imc.toFixed(2)} kg/m²`;
+    if (subEl) subEl.textContent = label;
+  }
+  if (res.ok) markTPDone(3);
+}
+
+function runEx4() {
+  const code = document.getElementById(`code-ex4`)?.value || ``;
+  const res = runPythonCode(code, []);
+  renderConsole(`out-ex4`, res);
+  if (res.ok) markTPDone(4);
+}
+
+function runEx5(mode) {
+  const ed = document.getElementById(`code-ex5`);
+  const ttl = document.getElementById(`ex5-title`);
+  if (!ed) return;
+  if (mode === `cas1`) {
+    if (ttl) ttl.textContent = `TP02 · Exercice 5 — Cas 1`;
+    ed.value = `n = 1\nwhile n < 5:\n    print(n)\n    n += 1`;
+  } else if (mode === `cas2`) {
+    if (ttl) ttl.textContent = `TP02 · Exercice 5 — Cas 2 (s'arrête à 9 car False or False = False)`;
+    ed.value = `n = 1\nwhile (n < 10) or (n < 5):\n    print(n)\n    n += 1`;
+  } else {
+    if (ttl) ttl.textContent = `TP02 · Exercice 5 — Boucle infinie simulée`;
+    ed.value = `n = 1\nwhile n < 5:\n    print(n)\n    # Oubli de n += 1 : n reste toujours égal à 1 !`;
+  }
+  runEx5Custom();
+}
+
+function runEx5Custom() {
+  const code = document.getElementById(`code-ex5`)?.value || ``;
+  const res = runPythonCode(code, []);
+  renderConsole(`out-ex5`, res);
+  markTPDone(5);
+}
+
+function runEx6() {
+  const code = document.getElementById(`code-ex6`)?.value || ``;
+  const inputs = parseInputList(document.getElementById(`in-ex6`)?.value || ``);
+  const res = runPythonCode(code, inputs);
+  renderConsole(`out-ex6`, res);
+
+  const temps = inputs.slice(0, 5).map((v) => parseFloat(v)).filter((n) => !Number.isNaN(n));
+  if (temps.length === 5) renderCohortChart(temps);
+  if (res.ok) markTPDone(6);
+}
+
+function renderCohortChart(temps) {
+  const layer = document.getElementById(`cohort-bars-layer`);
+  const febEl = document.getElementById(`cohort-feb-val`);
+  const avgEl = document.getElementById(`cohort-avg-val`);
+  if (!layer) return;
+
+  let svg = ``;
+  const baseY = 190;
+  const minT = 35;
+  const maxT = 41;
+  const hScale = 130 / (maxT - minT);
+
+  // 38.0 threshold line
+  const y38 = baseY - (38.0 - minT) * hScale;
+  svg += `<line x1="36" y1="${y38}" x2="356" y2="${y38}" stroke-dasharray="5,4" class="svg-stroke-alert"/>`;
+  svg += `<text x="354" y="${y38 - 5}" text-anchor="end" class="svg-txt-sm">Seuil fièvre 38.0 °C</text>`;
+  svg += `<line x1="36" y1="${baseY}" x2="356" y2="${baseY}" class="svg-stroke-outline"/>`;
+
+  let feb = 0;
+  let sum = 0;
+  temps.forEach((t, i) => {
+    sum += t;
+    const isFeb = t >= 38.0;
+    if (isFeb) feb++;
+    const clamped = Math.max(minT, Math.min(maxT, t));
+    const barH = Math.max(8, (clamped - minT) * hScale);
+    const x = 52 + i * 62;
+    const y = baseY - barH;
+    svg += `<rect x="${x}" y="${y}" width="38" height="${barH}" rx="4" class="${isFeb ? 'svg-fill-alert' : 'svg-fill-teal'}"/>`;
+    svg += `<text x="${x + 19}" y="${y - 6}" text-anchor="middle" class="svg-mono">${t.toFixed(1)}°</text>`;
+    svg += `<text x="${x + 19}" y="${baseY + 18}" text-anchor="middle" class="svg-txt-sm">Pat. ${i + 1}</text>`;
+  });
+
+  layer.innerHTML = svg;
+  if (febEl) febEl.textContent = `${feb} / ${temps.length}`;
+  if (avgEl) avgEl.textContent = `${(sum / temps.length).toFixed(2)} °C`;
+}
+
+function runEx7A() {
+  const code = document.getElementById(`code-ex7a`)?.value || ``;
+  const inputs = parseInputList(document.getElementById(`in-ex7a`)?.value || ``);
+  const res = runPythonCode(code, inputs);
+  renderConsole(`out-ex7a`, res);
+  if (res.ok) markTPDone(7);
+}
+
+function runEx7B() {
+  const code = document.getElementById(`code-ex7b`)?.value || ``;
+  const res = runPythonCode(code, []);
+  renderConsole(`out-ex7b`, res);
+  renderPKChart();
+  if (res.ok) markTPDone(7);
+}
+
+function renderPKChart() {
+  const layer = document.getElementById(`pk-chart-layer`);
+  if (!layer) return;
+  const pts = [];
+  let dose = 500;
+  for (let h = 0; h <= 12; h++) {
+    pts.push({ h: h, dose: dose });
+    dose = dose * 0.8;
+  }
+
+  const left = 46;
+  const right = 376;
+  const top = 46;
+  const bottom = 265;
+  const w = right - left;
+  const hPx = bottom - top;
+
+  const xOf = (h) => left + (h / 12) * w;
+  const yOf = (d) => bottom - (d / 500) * hPx;
+
+  let svg = ``;
+  // Gridlines
+  [100, 200, 300, 400, 500].forEach((d) => {
+    const y = yOf(d);
+    svg += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" class="svg-stroke-grid"/>`;
+    svg += `<text x="${left - 6}" y="${y + 4}" text-anchor="end" class="svg-txt-sm">${d}</text>`;
+  });
+
+  // Safe zone < 50 mg band
+  const y50 = yOf(50);
+  svg += `<rect x="${left}" y="${y50}" width="${w}" height="${bottom - y50}" class="svg-band-ok"/>`;
+  svg += `<line x1="${left}" y1="${y50}" x2="${right}" y2="${y50}" stroke-dasharray="5,4" class="svg-stroke-ok"/>`;
+  svg += `<text x="${right - 4}" y="${y50 - 6}" text-anchor="end" class="svg-txt">Seuil &lt; 50 mg</text>`;
+
+  // Polyline curve
+  const polyPts = pts.map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.dose).toFixed(1)}`).join(` `);
+  svg += `<polyline points="${polyPts}" class="svg-stroke-indigo"/>`;
+
+  pts.forEach((p) => {
+    const cx = xOf(p.h);
+    const cy = yOf(p.dose);
+    const isHit = p.h === 11;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${isHit ? 6 : 3.5}" class="${isHit ? 'svg-fill-ok' : 'svg-fill-indigo'}"/>`;
+    if (p.h % 2 === 0 || isHit) {
+      svg += `<text x="${cx}" y="${bottom + 18}" text-anchor="middle" class="svg-txt-sm">${p.h}h</text>`;
+    }
+  });
+
+  // Callout at h=11
+  const hx = xOf(11);
+  const hy = yOf(pts[11].dose);
+  svg += `<rect x="${hx - 86}" y="${hy - 44}" width="102" height="28" rx="4" class="svg-fill-ok"/>`;
+  svg += `<text x="${hx - 35}" y="${hy - 26}" text-anchor="middle" class="svg-txt-white">11h : 42.95 mg</text>`;
+
+  layer.innerHTML = svg;
+}
+
+// ==================== SECTION 5 : SANDBOX & EXPORT ====================
+function loadSandboxExample(kind) {
+  const ed = document.getElementById(`code-sandbox`);
+  const inp = document.getElementById(`in-sandbox`);
+  if (!ed || !inp) return;
+  if (kind === `tension`) {
+    ed.value = `# Triage tension artérielle systolique (mmHg)\ntas = float(input("Tension systolique (mmHg) : "))\nif tas < 90:\n    print("Alerte : Hypotension")\nelif tas <= 139:\n    print("Tension normale")\nelse:\n    print("Hypertension à surveiller")`;
+    inp.value = `125`;
+  } else {
+    ed.value = `# Traitement de 6 tubes au laboratoire\nfor tube in range(1, 7):\n    print(f"Analyse du tube n°{tube} terminée.")\nprint("Série complète validée.")`;
+    inp.value = ``;
+  }
+  runSandbox();
+}
+
+function runSandbox() {
+  const code = document.getElementById(`code-sandbox`)?.value || ``;
+  const inputs = parseInputList(document.getElementById(`in-sandbox`)?.value || ``);
+  const res = runPythonCode(code, inputs);
+  renderConsole(`out-sandbox`, res);
+  persistState();
+}
+
+function exportStudentWork() {
+  const sb = document.getElementById(`code-sandbox`)?.value || ``;
+  const out = document.getElementById(`out-sandbox`)?.textContent || ``;
+  const content = `INFSP El-Oued - TP 02 Python Paramédical\n=======================================\nCode exécuté :\n${sb}\n\nRésultat console :\n${out}\n`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `tp02_python_infsp.txt`
+    });
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
